@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apply to teach · Pars Music Institute</title>
+<meta name="description" content="Teach with Pars Music Institute. Tell us how you teach and who you teach well, and we'll match you with students suited to you.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   TOKENS — Pars house sheet
+   ========================================================================== */
+:root{
+  --paper:#ffffff; --paper-alt:#f5f5f7;
+  --ink:#1d1d1f; --ink-soft:#6e6e73; --ink-faint:#86868b;
+  --rule:rgba(0,0,0,.10);
+  --night:#0b0b0d;
+  --link:#14487f;
+  --gutter:clamp(22px,5vw,80px);
+  --nav-h:52px; --rail-h:64px;
+  --ease:cubic-bezier(.28,.11,.32,1);
+  --field:#fbfbfd; --field-line:rgba(0,0,0,.16); --field-line-hi:rgba(0,0,0,.42);
+  --bad:#a4262c; --bad-bg:#fdf3f3;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{max-width:760px;margin:0 auto;padding-inline:var(--gutter)}
+[id]{scroll-margin-top:calc(var(--nav-h) + var(--rail-h) + 26px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--ink);color:#fff;border-radius:980px;padding:13px 26px;
+  font-size:17px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;
+  transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{opacity:.86;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.34;cursor:default;transform:none}
+.btn--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--field-line)}
+.btn--ghost:hover{background:rgba(0,0,0,.04);opacity:1}
+.btn--sm{padding:7px 15px;font-size:15px}
+
+/* ============================ NAV ============================ */
+.localnav{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);
+  background:rgba(22,22,24,.5);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.12);color:#fff;
+  transition:background .45s var(--ease),border-color .45s var(--ease),color .45s var(--ease)}
+.localnav.off-dark{background:rgba(255,255,255,.82);border-bottom-color:var(--rule);color:var(--ink)}
+.localnav__in{max-width:1240px;margin:0 auto;padding-inline:var(--gutter);
+  height:100%;display:flex;align-items:center;gap:20px}
+.localnav__brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px;
+  letter-spacing:-.018em;color:inherit;white-space:nowrap}
+.localnav__brand:hover{text-decoration:none}
+.localnav__mark{width:24px;height:24px;flex:0 0 24px}
+.localnav.off-dark .localnav__mark{filter:invert(1)}
+.localnav__div{width:1px;height:17px;background:currentColor;opacity:.28}
+.localnav__links{margin-left:auto;display:flex;align-items:center;gap:26px}
+.localnav__links a{color:inherit;font-size:14px;opacity:.82}
+.localnav__links a:hover{opacity:1;text-decoration:none}
+
+
+/* ============================ TOP ============================ */
+.topgap{height:calc(var(--nav-h) + clamp(18px,3vh,30px))}
+
+/* ============================ ARRIVAL ============================ */
+/* The bloom ended as a white blur. The page resolves out of it: the flood
+   clears while the content sharpens from blur into place. The nav is
+   deliberately excluded — it carried across from the landing page unmoved. */
+.flood{position:fixed;inset:0;z-index:150;background:#fff;pointer-events:none;opacity:1}
+.flood.is-clearing{opacity:0;transition:opacity .26s cubic-bezier(.32,0,.24,1)}
+body.is-entering main{filter:blur(13px);transform:scale(1.028);opacity:0}
+main{transition:filter .34s cubic-bezier(.22,.61,.28,1),
+                transform .34s cubic-bezier(.22,.61,.28,1),
+                opacity .22s cubic-bezier(.4,0,.2,1)}
+@media(prefers-reduced-motion:reduce){
+  body.is-entering main{filter:none;transform:none}
+  main{transition:opacity .2s linear}
+  .flood.is-clearing{transition:opacity .2s linear}
+}
+
+/* ============================ RESUME ============================ */
+.resume{margin:28px auto 0;max-width:760px;padding-inline:var(--gutter)}
+.resume__card{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  background:var(--paper-alt);border-radius:18px;padding:16px 20px}
+.resume__card p{margin:0;font-size:15px;color:var(--ink-soft);flex:1;min-width:200px}
+.resume__card strong{color:var(--ink);font-weight:500}
+
+/* ============================ RAIL ============================ */
+.rail{position:sticky;top:var(--nav-h);z-index:60;height:var(--rail-h);
+  background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--rule)}
+.rail__in{max-width:760px;margin:0 auto;padding-inline:var(--gutter);
+  height:100%;display:flex;align-items:center;gap:14px}
+.rail__steps{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.rail__step{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;text-align:left;
+  padding:0;color:var(--ink-faint);cursor:default}
+.rail__step[data-reachable="1"]{cursor:pointer}
+.rail__bar{height:3px;border-radius:980px;background:rgba(0,0,0,.11);overflow:hidden}
+.rail__bar i{display:block;height:100%;width:0;border-radius:980px;background:var(--ink);
+  transition:width .5s var(--ease)}
+.rail__step[data-state="done"] .rail__bar i{width:100%}
+.rail__step[data-state="now"] .rail__bar i{width:100%;background:var(--link)}
+.rail__name{font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;transition:color .3s var(--ease)}
+.rail__step[data-state="now"] .rail__name{color:var(--ink)}
+.rail__step[data-state="done"] .rail__name{color:var(--ink-soft)}
+.rail__save{font-size:12.5px;color:var(--ink-faint);white-space:nowrap;opacity:0;
+  transition:opacity .35s var(--ease)}
+.rail__save.is-on{opacity:1}
+@media(max-width:640px){
+  .rail__name{display:none}.rail__step{gap:0}.rail__save{display:none}
+  :root{--rail-h:44px}
+}
+
+/* ============================ STEPS ============================ */
+.steps{padding-block:clamp(44px,7vh,72px) clamp(60px,10vh,110px)}
+.step{display:none}
+.step.is-live{display:block;animation:stepIn .45s var(--ease) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.step__head{margin-bottom:clamp(32px,4.6vh,48px)}
+.step__count{font-size:14px;font-weight:500;color:var(--ink-faint);margin:0 0 10px}
+.step__title{font-size:clamp(29px,4.2vw,46px);font-weight:600;line-height:1.08;
+  letter-spacing:-.026em;margin:0;text-wrap:balance}
+.step__intro{margin:16px 0 0;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.5;
+  color:var(--ink-soft);max-width:56ch}
+
+.fs{border:0;padding:0;margin:0 0 clamp(34px,4.6vh,48px)}
+.fs:last-of-type{margin-bottom:0}
+.fs__legend{display:block;padding:0;font-size:20px;font-weight:600;letter-spacing:-.018em;
+  margin:0 0 6px;color:var(--ink)}
+.fs__hint{margin:0 0 20px;font-size:15px;line-height:1.5;color:var(--ink-soft);max-width:56ch}
+.fs__rule{height:1px;background:var(--rule);border:0;margin:0 0 clamp(34px,4.6vh,48px)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid--1{grid-template-columns:1fr}
+.col-2{grid-column:span 2}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.col-2{grid-column:auto}}
+
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f__label{font-size:15px;font-weight:500;color:var(--ink)}
+.f__opt{font-weight:400;color:var(--ink-faint)}
+.f__hint{font-size:13.5px;line-height:1.45;color:var(--ink-soft);margin:0}
+.f__in{width:100%;background:var(--field);color:var(--ink);
+  border:1px solid var(--field-line);border-radius:13px;padding:13px 15px;
+  font:inherit;font-size:16.5px;letter-spacing:-.008em;
+  transition:border-color .18s var(--ease),background .18s var(--ease),box-shadow .18s var(--ease)}
+.f__in:hover{border-color:var(--field-line-hi)}
+.f__in:focus{outline:0;background:#fff;border-color:var(--link);box-shadow:0 0 0 3px rgba(20,72,127,.13)}
+textarea.f__in{min-height:118px;resize:vertical;line-height:1.5}
+select.f__in{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:42px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%236e6e73' d='M1.4 0 6 4.6 10.6 0 12 1.4 6 7.4 0 1.4z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;background-size:11px}
+.f__in[aria-invalid="true"]{border-color:var(--bad);background:var(--bad-bg)}
+.f__err{font-size:13.5px;color:var(--bad);margin:0;display:none}
+.f.is-bad .f__err,.is-bad > .f__err{display:block}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;border-radius:980px;
+  background:rgba(0,0,0,.045);color:var(--ink);padding:10px 17px;
+  font-size:15.5px;font-weight:500;letter-spacing:-.008em;
+  transition:background .2s var(--ease),color .2s var(--ease),transform .12s var(--ease)}
+.chip span::before{content:"";width:15px;height:15px;flex:0 0 15px;border-radius:5px;
+  border:1.5px solid rgba(0,0,0,.3);background-repeat:no-repeat;background-position:center;
+  background-size:0;transition:border-color .2s var(--ease),background-color .2s var(--ease),background-size .2s var(--ease)}
+.chip:hover span{background:rgba(0,0,0,.08)}
+.chip input:checked + span{background:var(--ink);color:#fff}
+.chip input:checked + span::before{border-color:#fff;background-color:#fff;background-size:11px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231d1d1f' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E")}
+.chip input:active + span{transform:scale(.97)}
+.chip input:focus-visible + span{outline:2px solid var(--link);outline-offset:3px}
+.chips--soft .chip input:checked + span{background:var(--link);color:#fff}
+.chips--pick .chip span::before{display:none}
+.chipgroup{margin-bottom:20px}
+.chipgroup:last-child{margin-bottom:0}
+.chipgroup__h{font-size:13px;font-weight:500;color:var(--ink-faint);margin:0 0 10px}
+
+/* ---------- radio / option rows ---------- */
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt__box{display:flex;align-items:flex-start;gap:13px;border:1px solid var(--field-line);
+  border-radius:16px;background:var(--field);padding:15px 18px;
+  transition:border-color .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease)}
+.opt:hover .opt__box{border-color:var(--field-line-hi)}
+.opt input:checked + .opt__box{border-color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--ink)}
+.opt input:focus-visible + .opt__box{outline:2px solid var(--link);outline-offset:3px}
+.opt__dot{width:19px;height:19px;flex:0 0 19px;margin-top:2px;border-radius:50%;
+  border:1.5px solid rgba(0,0,0,.3);position:relative;transition:border-color .2s var(--ease)}
+.opt input:checked + .opt__box .opt__dot{border-color:var(--ink)}
+.opt__dot::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--ink);
+  transform:scale(0);transition:transform .22s var(--ease)}
+.opt input:checked + .opt__box .opt__dot::after{transform:scale(1)}
+.opt__t{display:block;font-size:16.5px;font-weight:500;line-height:1.35}
+.opt__d{display:block;font-size:14.5px;color:var(--ink-soft);line-height:1.45;margin:4px 0 0}
+.opts--inline{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+/* ---------- format cards (checkbox tiles) ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+.card{position:relative;display:block}
+.card input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.card__box{height:100%;border:1px solid var(--field-line);border-radius:20px;
+  background:var(--field);padding:20px;display:flex;flex-direction:column;gap:11px;
+  transition:border-color .2s var(--ease),background .2s var(--ease),
+             box-shadow .2s var(--ease),transform .16s var(--ease)}
+.card:hover .card__box{border-color:var(--field-line-hi)}
+.card input:active + .card__box{transform:scale(.985)}
+.card input:checked + .card__box{border-color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--ink)}
+.card input:focus-visible + .card__box{outline:2px solid var(--link);outline-offset:3px}
+.card__ico{width:34px;height:34px;border-radius:11px;background:rgba(0,0,0,.06);
+  display:grid;place-items:center;transition:background .2s var(--ease)}
+.card__ico svg{width:19px;height:19px;fill:var(--ink-soft);transition:fill .2s var(--ease)}
+.card input:checked + .card__box .card__ico{background:var(--ink)}
+.card input:checked + .card__box .card__ico svg{fill:#fff}
+.card__t{font-size:16.5px;font-weight:600;letter-spacing:-.014em}
+.card__d{font-size:14.5px;color:var(--ink-soft);line-height:1.45;margin:0}
+.card__tick{position:absolute;top:16px;right:16px;width:21px;height:21px;border-radius:50%;
+  border:1.5px solid rgba(0,0,0,.22);display:grid;place-items:center;
+  transition:background .2s var(--ease),border-color .2s var(--ease)}
+.card__tick svg{width:11px;height:11px;fill:#fff;opacity:0;transform:scale(.6);
+  transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.card input:checked + .card__box .card__tick{background:var(--ink);border-color:var(--ink)}
+.card input:checked + .card__box .card__tick svg{opacity:1;transform:none}
+
+/* ---------- sliders ---------- */
+.sl{margin-top:4px}
+.sl__read{font-size:22px;font-weight:600;letter-spacing:-.018em;margin:0 0 3px;
+  font-variant-numeric:tabular-nums}
+.sl__sub{font-size:13.5px;color:var(--ink-faint);margin:0 0 20px}
+.sl__sub:empty{margin-bottom:14px}
+.sl__track{position:relative;height:34px;display:flex;align-items:center}
+.sl__rail{position:absolute;left:0;right:0;height:5px;border-radius:980px;background:rgba(0,0,0,.11)}
+.sl__fill{position:absolute;height:5px;border-radius:980px;background:var(--ink);
+  transition:left .06s linear,right .06s linear}
+.sl input[type=range]{
+  position:absolute;left:0;width:100%;margin:0;background:none;pointer-events:none;
+  -webkit-appearance:none;appearance:none;height:34px}
+.sl input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;pointer-events:auto;width:28px;height:28px;border-radius:50%;
+  background:#fff;border:1px solid rgba(0,0,0,.14);
+  box-shadow:0 1px 4px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.10);cursor:grab;
+  transition:transform .14s var(--ease)}
+.sl input[type=range]::-webkit-slider-thumb:active{transform:scale(1.12);cursor:grabbing}
+.sl input[type=range]::-moz-range-thumb{
+  pointer-events:auto;width:26px;height:26px;border-radius:50%;background:#fff;
+  border:1px solid rgba(0,0,0,.14);box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:grab}
+.sl input[type=range]:focus{outline:0}
+.sl input[type=range]:focus-visible::-webkit-slider-thumb{
+  box-shadow:0 0 0 3px rgba(20,72,127,.4),0 1px 4px rgba(0,0,0,.18)}
+.sl__ends{display:flex;justify-content:space-between;margin-top:6px}
+.sl__ends span{font-size:12.5px;color:var(--ink-faint)}
+
+/* ---------- tag picker ---------- */
+.tags__sel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px}
+.tags__sel:empty{display:none}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:980px;background:var(--ink);
+  color:#fff;padding:9px 10px 9px 16px;font-size:15.5px;font-weight:500;
+  animation:condIn .26s var(--ease) both}
+.tag button{width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.22);
+  color:#fff;display:grid;place-items:center;line-height:0;
+  transition:background .18s var(--ease)}
+.tag button:hover{background:rgba(255,255,255,.4)}
+.tag button svg{width:9px;height:9px;fill:#fff}
+
+/* ---------- combobox ---------- */
+.cb{position:relative}
+.cb__list{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);
+  background:#fff;border:1px solid var(--rule);border-radius:15px;
+  box-shadow:0 10px 34px rgba(0,0,0,.13);padding:6px;margin:0;list-style:none;
+  max-height:266px;overflow:auto;display:none}
+.cb__list.is-open{display:block}
+.cb__opt{padding:11px 13px;border-radius:10px;font-size:16px;cursor:pointer;
+  display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cb__opt small{font-size:13.5px;color:var(--ink-faint);white-space:nowrap}
+.cb__opt.is-hi,.cb__opt:hover{background:var(--paper-alt)}
+.cb__none{padding:11px 13px;font-size:14.5px;color:var(--ink-faint)}
+.cb__spin{position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;border-radius:50%;border:2px solid rgba(0,0,0,.14);
+  border-top-color:var(--ink-soft);animation:spin .7s linear infinite;display:none}
+.cb.is-busy .cb__spin{display:block}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+
+.resolved{display:none;align-items:center;gap:12px;margin-top:12px;
+  background:var(--paper-alt);border-radius:14px;padding:13px 16px}
+.resolved.is-on{display:flex;animation:condIn .34s var(--ease) both}
+.resolved svg{width:17px;height:17px;flex:0 0 17px;fill:var(--ink-soft)}
+.resolved p{margin:0;font-size:15px;flex:1;min-width:0}
+.resolved button{font-size:13.5px;color:var(--link);white-space:nowrap}
+.resolved button:hover{text-decoration:underline}
+
+/* ---------- file drop ---------- */
+.drop{display:block;border:1.5px dashed var(--field-line);border-radius:18px;background:var(--field);
+  padding:26px 22px;text-align:center;cursor:pointer;
+  transition:border-color .2s var(--ease),background .2s var(--ease)}
+.drop:hover,.drop.is-over{border-color:var(--ink);background:#fff}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop__t{display:block;font-size:16px;font-weight:500;margin:0 0 5px}
+.drop__d{display:block;font-size:13.5px;color:var(--ink-soft);margin:0}
+.drop.is-set{border-style:solid;border-color:var(--ink);background:#fff;text-align:left;
+  display:flex;align-items:center;gap:14px}
+.drop__ico{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--ink);
+  display:none;place-items:center}
+.drop.is-set .drop__ico{display:grid}
+.drop__ico svg{width:18px;height:18px;fill:#fff}
+.drop__body{flex:1;min-width:0}
+.drop.is-set .drop__t{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- repeaters ---------- */
+.rep__item[data-solo="1"] .rep__x{display:none}
+.rep__item{border:1px solid var(--field-line);border-radius:18px;padding:20px;
+  background:var(--field);margin-bottom:12px;position:relative;
+  animation:repIn .34s var(--ease) both}
+@keyframes repIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rep__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.rep__n{font-size:13px;font-weight:500;color:var(--ink-faint)}
+.rep__x{font-size:13.5px;color:var(--ink-soft);border-radius:980px;padding:5px 11px;
+  transition:background .18s var(--ease),color .18s var(--ease)}
+.rep__x:hover{background:rgba(0,0,0,.06);color:var(--ink)}
+.rep__add{display:inline-flex;align-items:center;gap:9px;border-radius:980px;
+  background:rgba(0,0,0,.05);padding:10px 18px;font-size:15.5px;font-weight:500;
+  transition:background .2s var(--ease)}
+.rep__add:hover{background:rgba(0,0,0,.09)}
+.rep__add i{width:19px;height:19px;border-radius:980px;background:var(--ink);position:relative;flex:0 0 19px}
+.rep__add i::before,.rep__add i::after{content:"";position:absolute;background:#fff;border-radius:2px;
+  top:50%;left:50%;transform:translate(-50%,-50%)}
+.rep__add i::before{width:9px;height:1.6px}
+.rep__add i::after{width:1.6px;height:9px}
+
+/* ---------- availability ---------- */
+.avail{border:1px solid var(--field-line);border-radius:16px;overflow:hidden;background:var(--field);
+  user-select:none}
+.avail table{width:100%;border-collapse:collapse}
+.avail th,.avail td{padding:0;text-align:center}
+.avail thead th{border-bottom:1px solid var(--rule);padding:0}
+.avail tbody th{padding:0;width:32%;text-align:left}
+.av-hd{display:block;width:100%;font-size:13.5px;font-weight:500;color:var(--ink-soft);
+  padding:12px 6px;border-radius:9px;transition:background .18s var(--ease),color .18s var(--ease)}
+.av-hd:hover{background:rgba(0,0,0,.055);color:var(--ink)}
+.av-hd__s{display:block;font-weight:400;font-size:11.5px;opacity:.72;margin-top:2px}
+.av-row{text-align:left;padding-left:16px;font-size:14.5px;color:var(--ink)}
+.avail tbody tr + tr th,.avail tbody tr + tr td{border-top:1px solid var(--rule)}
+.avail td{border-left:1px solid var(--rule)}
+.avail__cell{position:relative;display:block}
+.avail__cell input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.avail__cell span{display:grid;place-items:center;height:50px;width:100%;
+  transition:background .18s var(--ease)}
+.avail__cell span::after{content:"";width:19px;height:19px;border-radius:7px;
+  border:1.5px solid rgba(0,0,0,.26);
+  transition:background .18s var(--ease),border-color .18s var(--ease);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E");
+  background-size:0;background-repeat:no-repeat;background-position:center}
+.avail__cell:hover span{background:rgba(0,0,0,.035)}
+.avail__cell input:checked + span::after{background-color:var(--ink);border-color:var(--ink);background-size:13px}
+.avail__cell input:focus-visible + span{outline:2px solid var(--link);outline-offset:-2px}
+.avail__note{font-size:13px;color:var(--ink-faint);margin:9px 0 0}
+
+/* ---------- consent, callout, misc ---------- */
+.cbrow{position:relative;display:block}
+.cbrow input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cbrow__box{display:flex;align-items:flex-start;gap:13px;padding:14px 0}
+.cbrow__tick{width:21px;height:21px;flex:0 0 21px;margin-top:1px;border-radius:7px;
+  border:1.5px solid rgba(0,0,0,.3);display:grid;place-items:center;
+  transition:background .2s var(--ease),border-color .2s var(--ease)}
+.cbrow__tick svg{width:12px;height:12px;fill:#fff;opacity:0;transform:scale(.6);
+  transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.cbrow input:checked + .cbrow__box .cbrow__tick{background:var(--ink);border-color:var(--ink)}
+.cbrow input:checked + .cbrow__box .cbrow__tick svg{opacity:1;transform:none}
+.cbrow__t{font-size:16px;line-height:1.45}
+.cbrow.is-bad .cbrow__tick{border-color:var(--bad)}
+
+.cond{display:none}
+.cond.is-open{display:block;animation:condIn .4s var(--ease) both}
+@keyframes condIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+.callout{border-radius:20px;background:var(--paper-alt);padding:clamp(20px,3vw,28px);margin-bottom:22px}
+.callout h3{margin:0 0 8px;font-size:19px;font-weight:600;letter-spacing:-.016em}
+.callout p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink-soft);max-width:56ch}
+
+.errsum{border:1px solid rgba(164,38,44,.32);background:var(--bad-bg);border-radius:18px;
+  padding:20px 22px;margin-bottom:30px;display:none}
+.errsum.is-on{display:block;animation:condIn .34s var(--ease) both}
+.errsum h3{margin:0 0 10px;font-size:16.5px;font-weight:600;color:var(--bad)}
+.errsum ul{margin:0;padding-left:19px}
+.errsum li{margin-bottom:5px;font-size:15px;line-height:1.45}
+.errsum a{color:var(--bad);text-decoration:underline}
+
+.review{border:1px solid var(--rule);border-radius:20px;overflow:hidden;margin-bottom:28px}
+.review__row{display:grid;grid-template-columns:minmax(130px,34%) 1fr;gap:16px;
+  padding:14px 20px;font-size:15px;line-height:1.45}
+.review__row + .review__row{border-top:1px solid var(--rule)}
+.review__k{color:var(--ink-soft)}
+.review__v{word-break:break-word}
+.review__v em{color:var(--ink-faint);font-style:normal}
+.review__sec{background:var(--paper-alt);padding:11px 20px;font-size:13px;font-weight:600;
+  color:var(--ink-soft);display:flex;justify-content:space-between;gap:12px}
+.review__sec button{font-size:13px;font-weight:500;color:var(--link)}
+.review__sec button:hover{text-decoration:underline}
+@media(max-width:560px){.review__row{grid-template-columns:1fr;gap:3px}}
+
+.stepfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin-top:clamp(38px,5.5vh,56px);padding-top:26px;border-top:1px solid var(--rule)}
+.stepfoot__l{display:flex;align-items:center;gap:14px}
+.stepfoot__note{font-size:13.5px;color:var(--ink-faint);max-width:30ch;margin:0}
+@media(max-width:560px){
+  .stepfoot{flex-direction:column-reverse;align-items:stretch}
+  .stepfoot .btn{width:100%}
+  .stepfoot__l{flex-direction:column-reverse;align-items:stretch}
+  .stepfoot__note{text-align:center;max-width:none}
+}
+
+.sent{display:none;padding-block:clamp(70px,13vh,150px)}
+.sent.is-live{display:block}
+.sent__mark{width:66px;height:66px;border-radius:980px;background:var(--ink);
+  display:grid;place-items:center;margin-bottom:30px}
+.sent__mark svg{width:29px;height:29px;fill:none;stroke:#fff;stroke-width:2.4;
+  stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34;stroke-dashoffset:34;
+  animation:tick .55s var(--ease) .18s forwards}
+@keyframes tick{to{stroke-dashoffset:0}}
+.sent__title{font-size:clamp(30px,4.4vw,50px);font-weight:600;line-height:1.08;
+  letter-spacing:-.026em;margin:0 0 20px}
+.sent p{margin:0 0 16px;font-size:17.5px;line-height:1.55;color:var(--ink-soft);max-width:54ch}
+.sent p strong{color:var(--ink);font-weight:500}
+
+.foot{background:var(--paper-alt);border-top:1px solid var(--rule);
+  padding-block:44px;font-size:12px;line-height:1.5;color:var(--ink-faint)}
+.foot .wrap{max-width:1240px}
+.foot ol{margin:0 0 26px;padding-left:1.3em}
+.foot li{margin-bottom:7px;max-width:78ch}
+.foot__end{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  border-top:1px solid var(--rule);padding-top:18px}
+.foot__end a{color:var(--ink-faint)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="localnav off-dark" id="localnav" aria-label="Pars Music Institute">
+  <div class="localnav__in">
+    <a class="localnav__brand" href="index.html">
+      <img class="localnav__mark" src="assets/img/logo-white.png" alt="">
+      <span class="localnav__div" aria-hidden="true"></span>
+      <span>Teach with us</span>
+    </a>
+    <div class="localnav__links">
+      <a href="mailto:teach@parsmusic.us">Ask a question</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<div class="topgap" aria-hidden="true"></div>
+
+<div class="resume" id="resume" hidden>
+  <div class="resume__card">
+    <p><strong>You have an application in progress.</strong> <span id="resumeWhen"></span></p>
+    <button type="button" class="btn btn--sm" id="resumeGo">Pick up where I left off</button>
+    <button type="button" class="btn btn--sm btn--ghost" id="resumeClear">Start again</button>
+  </div>
+</div>
+
+<div class="rail" id="rail">
+  <div class="rail__in">
+    <div class="rail__steps" id="railSteps" role="list"></div>
+    <span class="rail__save" id="railSave" aria-live="polite">Saved</span>
+  </div>
+</div>
+
+<section class="steps">
+  <div class="wrap">
+
+    <div class="errsum" id="errSum" role="alert" tabindex="-1">
+      <h3 id="errSumH">There are a few things to finish</h3>
+      <ul id="errSumList"></ul>
+    </div>
+
+    <form id="app" novalidate autocomplete="on">
+
+      <!-- ================= STEP 1 · YOU ================= -->
+      <section class="step" id="step-1" data-step="1" aria-labelledby="s1h">
+        <div class="step__head">
+          <p class="step__count">Step 1 of 6</p>
+          <h2 class="step__title" id="s1h">First, how to reach you</h2>
+          <p class="step__intro">Six short sections. You can stop at any point — your answers stay
+            on this device, so closing the tab won't lose them.</p>
+        </div>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Your name and email</legend>
+          <div class="grid">
+            <div class="f">
+              <label class="f__label" for="firstName">First name</label>
+              <input class="f__in" id="firstName" name="firstName" type="text"
+                     autocomplete="given-name" data-req data-label="First name">
+              <p class="f__err" id="firstName-err"></p>
+            </div>
+            <div class="f">
+              <label class="f__label" for="lastName">Last name</label>
+              <input class="f__in" id="lastName" name="lastName" type="text"
+                     autocomplete="family-name" data-req data-label="Last name">
+              <p class="f__err" id="lastName-err"></p>
+            </div>
+            <div class="f">
+              <label class="f__label" for="email">Email address</label>
+              <input class="f__in" id="email" name="email" type="email" inputmode="email"
+                     autocomplete="email" data-req data-type="email" data-label="Email address">
+              <p class="f__err" id="email-err"></p>
+            </div>
+            <div class="f">
+              <label class="f__label" for="phone">Phone <span class="f__opt">(optional)</span></label>
+              <input class="f__in" id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Where you're based</legend>
+          <p class="fs__hint">Start typing a ZIP code or a town and we'll fill in the rest.
+            We teach in the New York metro area, and online anywhere in the US.</p>
+          <div class="f">
+            <label class="f__label" for="place">ZIP code or town</label>
+            <div class="cb">
+              <input class="f__in" id="place" name="place" type="text" role="combobox"
+                     aria-expanded="false" aria-autocomplete="list" aria-controls="placeList"
+                     placeholder="11215, or Park Slope" autocomplete="off"
+                     data-req data-label="Where you're based">
+              <span class="cb__spin" aria-hidden="true"></span>
+              <ul class="cb__list" id="placeList" role="listbox" aria-label="Matching places"></ul>
+            </div>
+            <p class="f__err" id="place-err"></p>
+          </div>
+          <div class="resolved" id="placeOut">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <p id="placeOutT"></p>
+            <button type="button" id="placeReset">Change</button>
+          </div>
+          <input type="hidden" id="placeCity" name="placeCity">
+          <input type="hidden" id="placeState" name="placeState">
+          <input type="hidden" id="placeZip" name="placeZip">
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Working with us</legend>
+          <p class="fs__hint">Instructors work with the Institute as independent contractors. If
+            you're not sure about your position, choose that — it doesn't rule you out.</p>
+          <div class="opts opts--inline" role="radiogroup" aria-labelledby="rtwLbl"
+               data-req-group data-label="Right to work">
+            <span class="vh" id="rtwLbl">Are you legally permitted to work as an independent contractor in the US?</span>
+            <label class="opt"><input type="radio" name="rightToWork" value="Yes">
+              <span class="opt__box"><span class="opt__dot"></span><span class="opt__t">Yes</span></span></label>
+            <label class="opt"><input type="radio" name="rightToWork" value="No">
+              <span class="opt__box"><span class="opt__dot"></span><span class="opt__t">No</span></span></label>
+            <label class="opt"><input type="radio" name="rightToWork" value="Not sure">
+              <span class="opt__box"><span class="opt__dot"></span><span class="opt__t">Not sure</span></span></label>
+          </div>
+          <p class="f__err" id="rightToWork-err"></p>
+        </fieldset>
+      </section>
+
+      <!-- ================= STEP 2 · PLAYING ================= -->
+      <section class="step" id="step-2" data-step="2" aria-labelledby="s2h">
+        <div class="step__head">
+          <p class="step__count">Step 2 of 6</p>
+          <h2 class="step__title" id="s2h">What you play</h2>
+        </div>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Your primary instrument or voice</legend>
+          <div class="f">
+            <div class="cb">
+              <input class="f__in" id="inst" name="primaryInstrument" type="text" role="combobox"
+                     aria-expanded="false" aria-autocomplete="list" aria-controls="instList"
+                     placeholder="Start typing — violin, santur, voice…" autocomplete="off"
+                     data-req data-label="Primary instrument">
+              <ul class="cb__list" id="instList" role="listbox" aria-label="Instruments"></ul>
+            </div>
+            <p class="f__err" id="inst-err"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">How long have you been teaching?</legend>
+          <div class="sl" id="slYears"></div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Any other instruments you'd take a student in
+            <span class="f__opt">(optional)</span></legend>
+          <div class="tags" id="otherInstruments"></div>
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Which languages can you teach in?</legend>
+          <div class="chips" id="languages" data-req-group data-label="Languages"></div>
+          <p class="f__err" id="languages-err"></p>
+          <div class="f cond" id="langOtherWrap" style="margin-top:16px">
+            <label class="f__label" for="languageOther">Which other language?</label>
+            <input class="f__in" id="languageOther" name="languageOther" type="text">
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ================= STEP 3 · HISTORY ================= -->
+      <section class="step" id="step-3" data-step="3" aria-labelledby="s3h">
+        <div class="step__head">
+          <p class="step__count">Step 3 of 6</p>
+          <h2 class="step__title" id="s3h">Where you've taught</h2>
+          <p class="step__intro">Private studio work counts. "Independent" is a perfectly good
+            answer, and for many of the best teachers it's the whole list.</p>
+        </div>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Your CV or resume</legend>
+          <p class="fs__hint">PDF or Word, up to 10&nbsp;MB. A plain list is completely fine —
+            it doesn't need to be designed.</p>
+          <label class="drop" id="cvDrop">
+            <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx,application/pdf"
+                   data-req data-label="CV or resume">
+            <span class="drop__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>
+            <span class="drop__body">
+              <span class="drop__t" id="cvT">Drop your CV here, or choose a file</span>
+              <span class="drop__d" id="cvD">PDF or Word</span>
+            </span>
+          </label>
+          <p class="f__err" id="cv-err" style="margin-top:8px"></p>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Places you've taught</legend>
+          <div id="repHistory" data-rep="history" data-min="1"></div>
+          <button type="button" class="rep__add" data-rep-add="history"><i></i>Add another</button>
+          <p class="f__err" id="history-err"></p>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Formal training <span class="f__opt">(optional)</span></legend>
+          <p class="fs__hint">Several excellent teachers we'd want to hear from have none at all.
+            Leave this blank if it doesn't apply.</p>
+          <div id="repTraining" data-rep="training" data-min="0"></div>
+          <button type="button" class="rep__add" data-rep-add="training"><i></i>Add training</button>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Links <span class="f__opt">(optional)</span></legend>
+          <p class="fs__hint">A website, a teaching page, a profile, a press piece. One per line.</p>
+          <div class="f">
+            <textarea class="f__in" id="otherLinks" name="otherLinks" rows="3"
+                      style="min-height:88px" aria-label="Links"></textarea>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ================= STEP 4 · PLAYING FOR US ================= -->
+      <section class="step" id="step-4" data-step="4" aria-labelledby="s4h">
+        <div class="step__head">
+          <p class="step__count">Step 4 of 6</p>
+          <h2 class="step__title" id="s4h">We'd like to hear you play</h2>
+          <p class="step__intro">This doesn't need to be new, produced, or perfect. A phone camera
+            in a practice room is fine — we're listening for musicianship, not production.</p>
+        </div>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">A performance</legend>
+          <div class="grid grid--1">
+            <div class="f">
+              <label class="f__label" for="video1">Link to a performance video</label>
+              <p class="f__hint">YouTube, Vimeo, or a cloud link. Unlisted is fine — please just
+                check it opens for someone who isn't signed in as you.</p>
+              <input class="f__in" id="video1" name="video1" type="url" placeholder="https://"
+                     data-req data-type="url" data-label="Performance video">
+              <p class="f__err" id="video1-err"></p>
+            </div>
+            <div class="f">
+              <label class="f__label" for="video1Note">Anything we should know about it?
+                <span class="f__opt">(optional)</span></label>
+              <p class="f__hint">Piece, when it was recorded, the context. A sentence is plenty.</p>
+              <textarea class="f__in" id="video1Note" name="video1Note" rows="2" style="min-height:78px"></textarea>
+            </div>
+            <div class="f">
+              <label class="f__label" for="video2">A second link, if you have one
+                <span class="f__opt">(optional)</span></label>
+              <p class="f__hint">Some instructors like to show ensemble playing or a different style.</p>
+              <input class="f__in" id="video2" name="video2" type="url" placeholder="https://"
+                     data-type="url" data-label="Second video">
+              <p class="f__err" id="video2-err"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Permission to watch</legend>
+          <label class="cbrow" id="videoConsentRow">
+            <input type="checkbox" name="videoConsent" value="yes" data-req-check
+                   data-label="Permission to view your recordings">
+            <span class="cbrow__box">
+              <span class="cbrow__tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>
+              <span class="cbrow__t">I'm happy for Pars Music Institute to view these recordings
+                as part of reviewing my application.</span>
+            </span>
+          </label>
+          <p class="fs__hint" style="margin:6px 0 0 34px">We won't publish these, share them outside
+            the Institute, or use them for anything else. If you join us and we'd like to use your
+            material publicly, we'll ask you separately.</p>
+          <p class="f__err" id="videoConsent-err" style="margin-left:34px"></p>
+        </fieldset>
+      </section>
+
+      <!-- ================= STEP 5 · TEACHING ================= -->
+      <section class="step" id="step-5" data-step="5" aria-labelledby="s5h">
+        <div class="step__head">
+          <p class="step__count">Step 5 of 6</p>
+          <h2 class="step__title" id="s5h">Who you teach best</h2>
+          <p class="step__intro">This is the part we pay the most attention to. There's no
+            preferred answer — an honest narrow answer is far more useful than a broad one.</p>
+        </div>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">The ages you teach comfortably</legend>
+          <p class="fs__hint">Drag both ends to the range that's genuinely yours.</p>
+          <div class="sl" id="slAges"></div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">The levels you teach</legend>
+          <div class="sl" id="slLevels"></div>
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <fieldset class="fs">
+          <legend class="fs__legend">What are you best at helping students achieve?</legend>
+          <div class="chips" id="goals" data-req-group data-label="Student goals"></div>
+          <p class="f__err" id="goals-err"></p>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Which styles and repertoire do you teach?</legend>
+          <div class="chips" id="styles" data-req-group data-label="Styles and repertoire"></div>
+          <p class="f__err" id="styles-err"></p>
+          <div class="f cond" id="styleOtherWrap" style="margin-top:16px">
+            <label class="f__label" for="styleOther">Which other styles?</label>
+            <input class="f__in" id="styleOther" name="styleOther" type="text">
+          </div>
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <div class="callout">
+          <h3>Students you'd rather we didn't send you</h3>
+          <p>Every instructor has these, and telling us helps rather than counts against you.
+            Knowing where you don't want to work means we won't send you students you'd struggle
+            to serve — and those students go to someone better suited.</p>
+        </div>
+        <fieldset class="fs">
+          <legend class="fs__legend">I'd rather not be matched with
+            <span class="f__opt">(optional)</span></legend>
+          <div class="chips chips--soft" id="avoid"></div>
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Two things in your own words</legend>
+          <div class="grid grid--1">
+            <div class="f">
+              <label class="f__label" for="firstLesson">What does a first lesson with a new
+                student usually look like for you?</label>
+              <p class="f__hint">A short paragraph. We're after how you actually work, not a
+                philosophy statement.</p>
+              <textarea class="f__in" id="firstLesson" name="firstLesson" rows="5"
+                        data-req data-label="A first lesson"></textarea>
+              <p class="f__err" id="firstLesson-err"></p>
+            </div>
+            <div class="f">
+              <label class="f__label" for="struggled">Tell us about a student who found something
+                difficult, and what you did <span class="f__opt">(optional)</span></label>
+              <p class="f__hint">This one tells us more than almost anything else — but skip it
+                if nothing comes to mind right now.</p>
+              <textarea class="f__in" id="struggled" name="struggled" rows="4"></textarea>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ================= STEP 6 · PRACTICALITIES ================= -->
+      <section class="step" id="step-6" data-step="6" aria-labelledby="s6h">
+        <div class="step__head">
+          <p class="step__count">Step 6 of 6</p>
+          <h2 class="step__title" id="s6h">How you'd like to work</h2>
+          <p class="step__intro">Some of this is still taking shape on our side, and we'll be
+            straightforward about what's settled and what isn't.</p>
+        </div>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">Which of these would you teach?</legend>
+          <p class="fs__hint">Pick any that appeal. You're not committing to anything here.</p>
+          <div class="cards" id="formats" data-req-group data-label="Teaching formats"></div>
+          <p class="f__err" id="formats-err"></p>
+        </fieldset>
+
+        <div class="cond" id="travelWrap">
+          <fieldset class="fs">
+            <legend class="fs__legend">How far would you travel for a lesson?</legend>
+            <div class="sl" id="slTravel"></div>
+          </fieldset>
+        </div>
+
+        <hr class="fs__rule">
+
+        <fieldset class="fs">
+          <legend class="fs__legend">How much would you like to teach?</legend>
+          <div class="sl" id="slHours"></div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">When could you start?</legend>
+          <div class="chips chips--pick" id="startWhen" data-req-group data-label="Start date"
+               data-single="1"></div>
+          <p class="f__err" id="startWhen-err"></p>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">When are you generally free?</legend>
+          <p class="fs__hint">Rough is fine — we'll work out specifics together. Drag across the
+            grid to fill several at once.</p>
+          <div class="avail" id="availGrid" data-req-group data-label="General availability"></div>
+          <p class="avail__note">Tap a day name or a time of day to select the whole row or column.</p>
+          <p class="f__err" id="availGrid-err"></p>
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <div class="callout">
+          <h3>Two things about how we work</h3>
+          <p>We'd rather tell you now than after you've spent time with us. Neither is a test —
+            your answer genuinely shapes what we build.</p>
+        </div>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">We match students to instructors ourselves</legend>
+          <p class="fs__hint">Based on teaching style and what the student is looking for, rather
+            than having students browse profiles and pick. How does that sit with you?</p>
+          <div class="opts" id="assignmentView" data-req-group data-label="Matched students"></div>
+          <p class="f__err" id="assignmentView-err"></p>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend class="fs__legend">We set lesson prices centrally</legend>
+          <p class="fs__hint">Instructors are paid an agreed rate per lesson rather than setting
+            and collecting their own prices. How does that sit with you?</p>
+          <div class="opts" id="rateView" data-req-group data-label="Set rates"></div>
+          <p class="f__err" id="rateView-err"></p>
+          <div class="grid" style="margin-top:18px">
+            <div class="f col-2">
+              <label class="f__label" for="policyNote">Anything you'd like to add about either?
+                <span class="f__opt">(optional)</span></label>
+              <textarea class="f__in" id="policyNote" name="policyNote" rows="2" style="min-height:78px"></textarea>
+            </div>
+            <div class="f col-2">
+              <label class="f__label" for="currentRate">What do you charge for a private lesson
+                now, if you teach independently? <span class="f__opt">(optional)</span></label>
+              <p class="f__hint">Only if you're comfortable sharing. It helps us understand the
+                market we're working in.</p>
+              <input class="f__in" id="currentRate" name="currentRate" type="text" placeholder="e.g. $60 an hour">
+            </div>
+          </div>
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <fieldset class="fs">
+          <legend class="fs__legend">How did you hear about us? <span class="f__opt">(optional)</span></legend>
+          <div class="chips chips--pick" id="source" data-single="1"></div>
+        </fieldset>
+
+        <hr class="fs__rule">
+
+        <fieldset class="fs" id="what-happens">
+          <legend class="fs__legend">Before you send this</legend>
+          <div class="review" id="review"></div>
+
+          <div class="callout">
+            <h3>How we handle your information</h3>
+            <p>We'll use what you've shared to review your application and, if we go ahead together,
+              to match you with students. We keep it secure, we don't sell it, and we don't share it
+              outside the Institute. If your application doesn't go ahead we'll keep your details for
+              12&nbsp;months in case something suitable comes up — and you can ask us to delete them
+              at any time by emailing <a href="mailto:privacy@parsmusic.us">privacy@parsmusic.us</a>.</p>
+          </div>
+          <div class="callout">
+            <h3>What happens next</h3>
+            <p>We read every application ourselves. You'll hear from us within 10 working days either
+              way. If we'd like to take things further, we'll invite you to a video conversation.
+              There's a final background check before anyone starts teaching, and we'll explain that
+              properly at the time.</p>
+          </div>
+
+          <label class="cbrow" id="accuracyRow">
+            <input type="checkbox" name="accuracy" value="yes" data-req-check
+                   data-label="Confirmation that your answers are accurate">
+            <span class="cbrow__box">
+              <span class="cbrow__tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>
+              <span class="cbrow__t">I confirm the information here is accurate to the best of my knowledge.</span>
+            </span>
+          </label>
+          <label class="cbrow" id="privacyRow">
+            <input type="checkbox" name="privacy" value="yes" data-req-check
+                   data-label="Agreement on how your information is handled">
+            <span class="cbrow__box">
+              <span class="cbrow__tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>
+              <span class="cbrow__t">I've read how my information will be handled and I'm happy to proceed.</span>
+            </span>
+          </label>
+          <p class="f__err" id="consent-err" style="margin-left:34px"></p>
+        </fieldset>
+      </section>
+
+      <div class="stepfoot" id="stepfoot">
+        <div class="stepfoot__l">
+          <button type="button" class="btn btn--ghost" id="back">Back</button>
+          <p class="stepfoot__note" id="footNote">Your answers are saved on this device.</p>
+        </div>
+        <button type="button" class="btn" id="next">Continue</button>
+      </div>
+    </form>
+
+    <section class="sent" id="sent" aria-live="polite" tabindex="-1">
+      <div class="sent__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.6 9.2 18 20 6.6"/></svg></div>
+      <h2 class="sent__title">Thank you — that's everything</h2>
+      <p>We read every application ourselves, so it may take a little while. You'll hear from us
+        within <strong>10 working days</strong> whichever way it goes.</p>
+      <p>If anything changes in the meantime, or you'd like to add something, just reply to that email.</p>
+    </section>
+
+  </div>
+</section>
+
+</main>
+
+<div class="flood" id="flood" aria-hidden="true" hidden></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <ol>
+      <li>Instructors work with Pars Music Institute as independent contractors. Nothing in this
+        application is an offer of engagement, and no terms are agreed until a written Instructor
+        Services Agreement is signed by both parties.</li>
+      <li>A background check is carried out at the final stage, before any instructor begins
+        teaching. It is handled as a separate step with its own disclosure and written
+        authorisation, and nothing is run without your consent.</li>
+    </ol>
+    <div class="foot__end">
+      <span>Copyright © 2026 Pars Music Institute. All rights reserved.</span>
+      <span><a href="#">Privacy</a> · <a href="#">Policies</a> · <a href="#">Contact</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var flood = document.getElementById("flood");
+  var came = false;
+  try{ came = sessionStorage.getItem("pars.enter") === "1"; sessionStorage.removeItem("pars.enter"); }catch(e){}
+  if(!came || !flood) return;
+  flood.hidden = false;
+  document.body.classList.add("is-entering");
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      flood.classList.add("is-clearing");
+      document.body.classList.remove("is-entering");
+      setTimeout(function(){ flood.remove(); }, 480);
+    });
+  });
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>
