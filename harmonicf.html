@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Field</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            overflow: hidden;
+            background: #000;
+            font-family: 'Cormorant Garamond', serif;
+            color: white;
+        }
+        
+        #canvas-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 1;
+        }
+        
+        #webcam {
+            position: fixed;
+            bottom: 16px; right: 16px;
+            width: 140px; height: 105px;
+            border-radius: 8px;
+            opacity: 0;
+            z-index: 100;
+            transform: scaleX(-1);
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: opacity 1s ease;
+        }
+        
+        #webcam.visible { opacity: 0.2; }
+        #webcam:hover { opacity: 0.7; }
+        
+        #hand-canvas {
+            position: fixed;
+            bottom: 16px; right: 16px;
+            width: 140px; height: 105px;
+            border-radius: 8px;
+            z-index: 101;
+            pointer-events: none;
+            transform: scaleX(-1);
+        }
+        
+        .intro {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: #000;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 2s ease;
+        }
+        .intro.hidden { opacity: 0; pointer-events: none; }
+        
+        .intro h1 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: 0.6em;
+            margin-bottom: 0.8rem;
+            opacity: 0;
+            animation: fadeIn 2s ease 0.3s forwards;
+        }
+        
+        .intro p {
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            color: rgba(255,255,255,0.35);
+            opacity: 0;
+            animation: fadeIn 2s ease 0.8s forwards;
+            text-align: center;
+            max-width: 400px;
+            line-height: 2;
+        }
+        
+        .intro button {
+            margin-top: 2.5rem;
+            padding: 0.9rem 2.2rem;
+            font-family: inherit;
+            font-size: 0.8rem;
+            letter-spacing: 0.35em;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: fadeIn 2s ease 1.3s forwards;
+        }
+        .intro button:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.3);
+            color: white;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .hud {
+            position: fixed;
+            top: 16px; left: 16px;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .hud.visible { opacity: 1; }
+        
+        .status {
+            font-size: 0.55rem;
+            letter-spacing: 0.25em;
+            color: rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        
+        .dot {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            transition: all 0.3s;
+        }
+        .dot.active {
+            background: #ffc080;
+            box-shadow: 0 0 8px #ffc080;
+        }
+        
+        .gesture-hint {
+            font-size: 0.5rem;
+            letter-spacing: 0.2em;
+            color: rgba(255,255,255,0.15);
+            transition: color 0.3s;
+        }
+        .gesture-hint.active {
+            color: rgba(255,200,128,0.5);
+        }
+        
+        .chords {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            color: rgba(255,255,255,0.05);
+            z-index: 50;
+            pointer-events: none;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        .chords.active {
+            color: rgba(255,255,255,0.2);
+            text-shadow: 0 0 30px rgba(255,180,100,0.25);
+        }
+        
+        .fingers-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 35px;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .fingers-container.visible { opacity: 1; }
+        
+        .hand-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .hand-label {
+            font-size: 0.4rem;
+            letter-spacing: 0.3em;
+            color: rgba(255,255,255,0.15);
+        }
+        
+        .finger-row {
+            display: flex;
+            gap: 3px;
+        }
+        
+        .finger {
+            width: 24px; height: 30px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px 12px 6px 6px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 3px;
+            font-size: 0.32rem;
+            color: rgba(255,255,255,0.15);
+            transition: all 0.12s ease;
+        }
+        .finger.active {
+            background: rgba(255,180,100,0.25);
+            border-color: rgba(255,180,100,0.5);
+            color: rgba(255,255,255,0.8);
+            box-shadow: 0 0 12px rgba(255,180,100,0.2);
+        }
+        
+        .meter {
+            position: fixed;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 1s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .meter.visible { opacity: 1; }
+        
+        .meter-bar {
+            width: 2px;
+            height: 80px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .meter-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, #ffc080, #ffe0a0);
+            transition: height 0.08s ease-out;
+            border-radius: 1px;
+        }
+        
+        .meter-label {
+            font-size: 0.35rem;
+            letter-spacing: 0.2em;
+            color: rgba(255,255,255,0.12);
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="intro" id="intro">
+        <h1>Harmonic Field</h1>
+        <p>Izadyar Jalalipour<br><br>EXTEND FINGERS TO PLAY CHORDS<br>SPREAD HANDS FOR VOLUME<br>RAISE HANDS FOR BRIGHTNESS</p>
+        <button id="start">BEGIN</button>
+    </div>
+    
+    <div id="canvas-container"></div>
+    <video id="webcam" autoplay playsinline></video>
+    <canvas id="hand-canvas"></canvas>
+    
+    <div class="hud" id="hud">
+        <div class="status">
+            <div class="dot" id="dot"></div>
+            <span id="status">WAITING</span>
+        </div>
+        <div class="gesture-hint" id="gesture-hint">—</div>
+    </div>
+    
+    <div class="chords" id="chords">—</div>
+    
+    <div class="fingers-container" id="fingers-container">
+        <div class="hand-group">
+            <span class="hand-label">LEFT</span>
+            <div class="finger-row" id="left-fingers">
+                <div class="finger">Em</div>
+                <div class="finger">D</div>
+                <div class="finger">Am</div>
+                <div class="finger">B7</div>
+                <div class="finger">Em7</div>
+            </div>
+        </div>
+        <div class="hand-group">
+            <span class="hand-label">RIGHT</span>
+            <div class="finger-row" id="right-fingers">
+                <div class="finger">Em</div>
+                <div class="finger">D/F#</div>
+                <div class="finger">Am7</div>
+                <div class="finger">G</div>
+                <div class="finger">B7</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="meter" id="meter">
+        <div class="meter-bar">
+            <div class="meter-fill" id="meter-fill"></div>
+        </div>
+        <div class="meter-label">VOL</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script>
+    // ══════════════════════════════════════════════════════════════════════════
+    // HARMONIC FIELD - Sphere Particle System
+    // ══════════════════════════════════════════════════════════════════════════
+    
+    class HarmonicField {
+        constructor() {
+            this.running = false;
+            
+            // Hand state
+            this.hands = { left: null, right: null };
+            this.fingers = { left: [0,0,0,0,0], right: [0,0,0,0,0] };
+            this.fingerTimers = { left: [0,0,0,0,0], right: [0,0,0,0,0] };
+            this.fingerDebounce = 80;
+            this.thumbDebounce = 100;
+            
+            // Active chords
+            this.activeChords = new Map();
+            this.playingNotes = new Set();
+            
+            // Audio analysis
+            this.audioLevel = 0;
+            this.audioSmooth = 0;
+            
+            // Gestures with smoothing
+            this.gesture = { spread: 0.5, height: 0.5, rotation: 0.5, velocity: 0 };
+            this.gestureSmooth = { spread: 0.5, height: 0.5, rotation: 0.5, velocity: 0 };
+            this.gestureTarget = { spread: 0.5, height: 0.5, rotation: 0.5, velocity: 0 };
+            this.prevPos = { left: {x:0.3,y:0.5}, right: {x:0.7,y:0.5}, t: Date.now() };
+            
+            // Volume
+            this.volumeRaw = 0.5;
+            this.volumeSmooth = 0.5;
+            this.volumeMin = 0.15;
+            this.volumeMax = 0.9;
+            
+            // Sphere state
+            this.sphereRadius = 200;
+            this.targetRadius = 200;
+            this.baseParticleCount = 12000;
+            this.activeParticleCount = 12000;
+            this.particleMultiplier = 1.0;
+            
+            // Chord voicings - Rebel Paradise progression (Em - D - Am - B7)
+            this.chords = {
+                left: {
+                    // Main progression on left hand
+                    0: { name:'Em', notes:['E2','B2','E3','G3','B3'], hue:0.55, type:'minor' },
+                    1: { name:'D', notes:['D2','A2','D3','F#3','A3'], hue:0.14, type:'major' },
+                    2: { name:'Am', notes:['A2','E3','A3','C4','E4'], hue:0.0, type:'minor' },
+                    3: { name:'B7', notes:['B2','D#3','F#3','A3','B3'], hue:0.08, type:'dominant' },
+                    4: { name:'Em7', notes:['E2','B2','D3','G3','B3'], hue:0.52, type:'minor' }
+                },
+                right: {
+                    // Variations and extensions on right hand
+                    0: { name:'Em', notes:['E3','G3','B3','E4','G4'], hue:0.55, type:'minor' },
+                    1: { name:'D/F#', notes:['F#2','D3','A3','D4','F#4'], hue:0.16, type:'major' },
+                    2: { name:'Am7', notes:['A2','E3','G3','C4','E4'], hue:0.02, type:'minor' },
+                    3: { name:'G', notes:['G2','B2','D3','G3','B3'], hue:0.18, type:'major' },
+                    4: { name:'B7', notes:['B2','F#3','A3','D#4','F#4'], hue:0.08, type:'dominant' }
+                }
+            };
+            
+            document.getElementById('start').onclick = () => this.start();
+        }
+        
+        async start() {
+            try {
+                await this.initAudio();
+                this.initVisuals();
+                await this.initHands();
+                
+                document.getElementById('intro').classList.add('hidden');
+                document.getElementById('hud').classList.add('visible');
+                document.getElementById('fingers-container').classList.add('visible');
+                document.getElementById('meter').classList.add('visible');
+                document.getElementById('webcam').classList.add('visible');
+                
+                this.running = true;
+                this.animate();
+            } catch(e) {
+                alert('Error: ' + e.message);
+            }
+        }
+        
+        // ══════════════════════════════════════════════════════════════════════
+        // AUDIO ENGINE
+        // ══════════════════════════════════════════════════════════════════════
+        
+        async initAudio() {
+            await Tone.start();
+            
+            this.analyzer = new Tone.Analyser('waveform', 128);
+            
+            this.masterGain = new Tone.Gain(0.5);
+            this.masterGain.connect(this.analyzer);
+            this.masterGain.toDestination();
+            
+            this.limiter = new Tone.Limiter(-2).connect(this.masterGain);
+            
+            this.reverb = new Tone.Reverb({ decay: 3.5, wet: 0.3 }).connect(this.limiter);
+            await this.reverb.generate();
+            
+            this.chorus = new Tone.Chorus({ frequency: 0.4, depth: 0.5, wet: 0.25 }).connect(this.reverb);
+            this.chorus.start();
+            
+            this.filter = new Tone.Filter({ frequency: 3000, type: 'lowpass', Q: 1.5 }).connect(this.chorus);
+            
+            this.vibrato = new Tone.Vibrato({ frequency: 5, depth: 0, wet: 1 }).connect(this.filter);
+            
+            this.delay = new Tone.PingPongDelay({ delayTime: 0.3, feedback: 0.15, wet: 0.12 }).connect(this.vibrato);
+            
+            this.padSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'sine' },
+                envelope: { attack: 0.25, decay: 0.4, sustain: 0.75, release: 2 },
+                volume: -8
+            }).connect(this.delay);
+            
+            this.bodySynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'triangle' },
+                envelope: { attack: 0.35, decay: 0.5, sustain: 0.6, release: 2.5 },
+                volume: -12
+            }).connect(this.delay);
+            
+            this.subSynth = new Tone.Synth({
+                oscillator: { type: 'sine' },
+                envelope: { attack: 0.2, decay: 0.3, sustain: 0.7, release: 1.5 },
+                volume: -10
+            }).connect(this.limiter);
+            
+            this.shimmerSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'sine' },
+                envelope: { attack: 0.6, decay: 0.8, sustain: 0.3, release: 3 },
+                volume: -18
+            }).connect(this.reverb);
+            
+            this.textureSynth = new Tone.PolySynth(Tone.FMSynth, {
+                harmonicity: 3,
+                modulationIndex: 1,
+                envelope: { attack: 0.8, decay: 0.5, sustain: 0.4, release: 2 },
+                modulation: { type: 'sine' },
+                modulationEnvelope: { attack: 0.3, decay: 0.2, sustain: 0.5, release: 1 },
+                volume: -22
+            }).connect(this.reverb);
+            
+            this.currentBass = null;
+        }
+        
+        playChord(hand, finger) {
+            const chord = this.chords[hand][finger];
+            const key = `${hand}-${finger}`;
+            
+            if (this.activeChords.has(key)) return;
+            
+            for (const [k, c] of this.activeChords) {
+                if (c.name === chord.name && k !== key) return;
+            }
+            
+            const now = Tone.now();
+            const vel = this.getVelocity();
+            
+            const notesToPlay = chord.notes.filter(n => !this.playingNotes.has(n));
+            
+            if (notesToPlay.length > 0) {
+                this.padSynth.triggerAttack(notesToPlay.slice(1), now, vel);
+                this.bodySynth.triggerAttack(notesToPlay.slice(1, 4), now, vel * 0.7);
+                
+                const bass = notesToPlay[0];
+                if (bass !== this.currentBass) {
+                    if (this.currentBass) this.subSynth.triggerRelease(now);
+                    this.subSynth.triggerAttack(bass, now + 0.02, vel * 0.8);
+                    this.currentBass = bass;
+                }
+                
+                const top = notesToPlay[notesToPlay.length - 1];
+                this.shimmerSynth.triggerAttack([top], now + 0.1, vel * 0.3);
+                
+                notesToPlay.forEach(n => this.playingNotes.add(n));
+            }
+            
+            this.activeChords.set(key, chord);
+            this.updateChordDisplay();
+            
+            // EXPAND sphere on chord play
+            this.targetRadius = Math.min(400, this.targetRadius + 30);
+            this.particleMultiplier = Math.min(2.0, this.particleMultiplier + 0.15);
+            
+            // Emit burst from sphere surface
+            this.emitBurst(chord.hue, chord.type, vel);
+        }
+        
+        releaseChord(hand, finger) {
+            const key = `${hand}-${finger}`;
+            const chord = this.activeChords.get(key);
+            if (!chord) return;
+            
+            const now = Tone.now();
+            
+            const stillActive = new Set();
+            for (const [k, c] of this.activeChords) {
+                if (k !== key) c.notes.forEach(n => stillActive.add(n));
+            }
+            
+            const toRelease = chord.notes.filter(n => !stillActive.has(n));
+            
+            if (toRelease.length > 0) {
+                this.padSynth.triggerRelease(toRelease, now);
+                this.bodySynth.triggerRelease(toRelease, now);
+                this.shimmerSynth.triggerRelease(toRelease, now);
+                
+                if (toRelease.includes(this.currentBass)) {
+                    this.subSynth.triggerRelease(now);
+                    this.currentBass = null;
+                }
+                
+                toRelease.forEach(n => this.playingNotes.delete(n));
+            }
+            
+            this.activeChords.delete(key);
+            this.updateChordDisplay();
+            
+            // CONTRACT sphere on release
+            this.targetRadius = Math.max(150, this.targetRadius - 20);
+            this.particleMultiplier = Math.max(1.0, this.particleMultiplier - 0.1);
+        }
+        
+        getVelocity() {
+            return 0.5 + this.gestureSmooth.spread * 0.5;
+        }
+        
+        updateAudio() {
+            const rawVol = this.volumeMin + (this.volumeMax - this.volumeMin) * Math.pow(this.gestureSmooth.spread, 1.5);
+            this.volumeSmooth += (rawVol - this.volumeSmooth) * 0.08;
+            this.masterGain.gain.rampTo(this.volumeSmooth, 0.05);
+            
+            document.getElementById('meter-fill').style.height = 
+                ((this.volumeSmooth - this.volumeMin) / (this.volumeMax - this.volumeMin) * 100) + '%';
+            
+            const baseFreq = 1000 + this.gestureSmooth.height * 4000;
+            const rotMod = Math.sin(this.gestureSmooth.rotation * Math.PI * 2) * 800;
+            this.filter.frequency.rampTo(baseFreq + rotMod, 0.1);
+            
+            const rotationDepth = Math.abs(this.gestureSmooth.rotation - 0.5) * 2;
+            this.vibrato.depth.rampTo(rotationDepth * 0.08, 0.1);
+            
+            const wave = this.analyzer.getValue();
+            let sum = 0;
+            for (let i = 0; i < wave.length; i++) sum += Math.abs(wave[i]);
+            this.audioLevel = sum / wave.length;
+            this.audioSmooth += (this.audioLevel - this.audioSmooth) * 0.25;
+        }
+        
+        updateChordDisplay() {
+            const names = [...new Set([...this.activeChords.values()].map(c => c.name))];
+            const el = document.getElementById('chords');
+            el.textContent = names.length ? names.join(' · ') : '—';
+            el.classList.toggle('active', names.length > 0);
+        }
+        
+        // ══════════════════════════════════════════════════════════════════════
+        // VISUALS - Sphere Particle System
+        // ══════════════════════════════════════════════════════════════════════
+        
+        initVisuals() {
+            this.scene = new THREE.Scene();
+            this.camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 1, 2500);
+            this.camera.position.z = 700;
+            
+            this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            this.renderer.setSize(innerWidth, innerHeight);
+            this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+            this.renderer.setClearColor(0x000000);
+            document.getElementById('canvas-container').appendChild(this.renderer.domElement);
+            
+            // ═══ MAIN SPHERE PARTICLES ═══
+            this.sphereCount = 15000;
+            this.sphereGeo = new THREE.BufferGeometry();
+            
+            const sPos = new Float32Array(this.sphereCount * 3);
+            const sCol = new Float32Array(this.sphereCount * 3);
+            const sSize = new Float32Array(this.sphereCount);
+            const sPhase = new Float32Array(this.sphereCount);
+            const sOriginal = new Float32Array(this.sphereCount * 3);
+            
+            // Golden angle distribution for even sphere coverage
+            const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+            
+            for (let i = 0; i < this.sphereCount; i++) {
+                // Fibonacci sphere distribution
+                const y = 1 - (i / (this.sphereCount - 1)) * 2;
+                const radiusAtY = Math.sqrt(1 - y * y);
+                const theta = goldenAngle * i;
+                
+                const r = this.sphereRadius;
+                sOriginal[i*3] = Math.cos(theta) * radiusAtY * r;
+                sOriginal[i*3+1] = y * r;
+                sOriginal[i*3+2] = Math.sin(theta) * radiusAtY * r;
+                
+                sPos[i*3] = sOriginal[i*3];
+                sPos[i*3+1] = sOriginal[i*3+1];
+                sPos[i*3+2] = sOriginal[i*3+2];
+                
+                // Warm amber/gold colors
+                const hue = 0.08 + Math.random() * 0.06;
+                const sat = 0.5 + Math.random() * 0.3;
+                const light = 0.5 + Math.random() * 0.2;
+                const rgb = this.hslToRgb(hue, sat, light);
+                sCol[i*3] = rgb[0];
+                sCol[i*3+1] = rgb[1];
+                sCol[i*3+2] = rgb[2];
+                
+                sSize[i] = 1.5 + Math.random() * 2.5;
+                sPhase[i] = Math.random() * Math.PI * 2;
+            }
+            
+            this.sphereGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+            this.sphereGeo.setAttribute('color', new THREE.BufferAttribute(sCol, 3));
+            this.sphereGeo.setAttribute('size', new THREE.BufferAttribute(sSize, 1));
+            this.spherePhases = sPhase;
+            this.sphereOriginal = sOriginal;
+            
+            const sphereMat = new THREE.ShaderMaterial({
+                uniforms: {
+                    time: { value: 0 },
+                    audioLevel: { value: 0 },
+                    radius: { value: this.sphereRadius },
+                    spread: { value: 0.5 },
+                    activeChords: { value: 0 }
+                },
+                vertexShader: `
+                    attribute float size;
+                    attribute vec3 color;
+                    uniform float time;
+                    uniform float audioLevel;
+                    uniform float radius;
+                    uniform float spread;
+                    uniform float activeChords;
+                    
+                    varying vec3 vColor;
+                    varying float vAlpha;
+                    varying float vGlow;
+                    
+                    // Simplex noise function
+                    vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                    vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                    vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
+                    vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+                    
+                    float snoise(vec3 v) {
+                        const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+                        const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+                        
+                        vec3 i = floor(v + dot(v, C.yyy));
+                        vec3 x0 = v - i + dot(i, C.xxx);
+                        
+                        vec3 g = step(x0.yzx, x0.xyz);
+                        vec3 l = 1.0 - g;
+                        vec3 i1 = min(g.xyz, l.zxy);
+                        vec3 i2 = max(g.xyz, l.zxy);
+                        
+                        vec3 x1 = x0 - i1 + C.xxx;
+                        vec3 x2 = x0 - i2 + C.yyy;
+                        vec3 x3 = x0 - D.yyy;
+                        
+                        i = mod289(i);
+                        vec4 p = permute(permute(permute(
+                            i.z + vec4(0.0, i1.z, i2.z, 1.0))
+                            + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+                            + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+                        
+                        float n_ = 0.142857142857;
+                        vec3 ns = n_ * D.wyz - D.xzx;
+                        
+                        vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+                        
+                        vec4 x_ = floor(j * ns.z);
+                        vec4 y_ = floor(j - 7.0 * x_);
+                        
+                        vec4 x = x_ *ns.x + ns.yyyy;
+                        vec4 y = y_ *ns.x + ns.yyyy;
+                        vec4 h = 1.0 - abs(x) - abs(y);
+                        
+                        vec4 b0 = vec4(x.xy, y.xy);
+                        vec4 b1 = vec4(x.zw, y.zw);
+                        
+                        vec4 s0 = floor(b0)*2.0 + 1.0;
+                        vec4 s1 = floor(b1)*2.0 + 1.0;
+                        vec4 sh = -step(h, vec4(0.0));
+                        
+                        vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
+                        vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+                        
+                        vec3 p0 = vec3(a0.xy, h.x);
+                        vec3 p1 = vec3(a0.zw, h.y);
+                        vec3 p2 = vec3(a1.xy, h.z);
+                        vec3 p3 = vec3(a1.zw, h.w);
+                        
+                        vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+                        p0 *= norm.x;
+                        p1 *= norm.y;
+                        p2 *= norm.z;
+                        p3 *= norm.w;
+                        
+                        vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+                        m = m * m;
+                        return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+                    }
+                    
+                    void main() {
+                        vColor = color;
+                        
+                        // Normalize position to get direction from center
+                        vec3 dir = normalize(position);
+                        float originalRadius = length(position);
+                        
+                        // Base radius with spread control
+                        float targetR = radius * (0.7 + spread * 0.6);
+                        
+                        // Noise-based surface displacement
+                        float noiseScale = 0.008;
+                        float noiseTime = time * 0.3;
+                        float noise = snoise(position * noiseScale + noiseTime);
+                        float noise2 = snoise(position * noiseScale * 2.0 + noiseTime * 1.5);
+                        
+                        // Audio reactive displacement
+                        float audioDisplace = audioLevel * 50.0;
+                        float chordPulse = activeChords * 15.0 * (0.5 + 0.5 * sin(time * 4.0));
+                        
+                        // Combine all radius modifiers
+                        float finalR = targetR + noise * 30.0 + noise2 * 15.0 + audioDisplace + chordPulse;
+                        
+                        // Apply breathing
+                        float breath = 1.0 + sin(time * 0.5 + originalRadius * 0.01) * 0.05;
+                        finalR *= breath;
+                        
+                        // Calculate new position
+                        vec3 newPos = dir * finalR;
+                        
+                        // Gentle rotation
+                        float angle = time * 0.1;
+                        float c = cos(angle);
+                        float s = sin(angle);
+                        vec3 rotated = vec3(
+                            newPos.x * c - newPos.z * s,
+                            newPos.y,
+                            newPos.x * s + newPos.z * c
+                        );
+                        
+                        vec4 mv = modelViewMatrix * vec4(rotated, 1.0);
+                        
+                        // Alpha based on audio and position
+                        vAlpha = 0.6 + audioLevel * 0.4;
+                        vGlow = 0.3 + activeChords * 0.3 + audioLevel * 0.2;
+                        
+                        // Size variation
+                        float sizeVar = 1.0 + audioLevel * 0.8 + activeChords * 0.3;
+                        gl_PointSize = size * sizeVar * (300.0 / -mv.z);
+                        gl_Position = projectionMatrix * mv;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    varying float vAlpha;
+                    varying float vGlow;
+                    
+                    void main() {
+                        float d = length(gl_PointCoord - 0.5);
+                        if (d > 0.5) discard;
+                        
+                        // Soft glow falloff
+                        float alpha = 1.0 - smoothstep(0.0, 0.5, d);
+                        alpha = pow(alpha, 1.5);
+                        
+                        // Bright core
+                        float core = 1.0 - smoothstep(0.0, 0.2, d);
+                        vec3 col = vColor + vec3(1.0, 0.9, 0.7) * core * vGlow;
+                        
+                        gl_FragColor = vec4(col, alpha * vAlpha);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            
+            this.sphereParticles = new THREE.Points(this.sphereGeo, sphereMat);
+            this.scene.add(this.sphereParticles);
+            
+            // ═══ BURST PARTICLES (for chord triggers) ═══
+            this.burstCount = 5000;
+            this.burstGeo = new THREE.BufferGeometry();
+            
+            const bPos = new Float32Array(this.burstCount * 3);
+            const bCol = new Float32Array(this.burstCount * 3);
+            const bSize = new Float32Array(this.burstCount);
+            const bVel = new Float32Array(this.burstCount * 3);
+            const bLife = new Float32Array(this.burstCount);
+            
+            this.burstGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
+            this.burstGeo.setAttribute('color', new THREE.BufferAttribute(bCol, 3));
+            this.burstGeo.setAttribute('size', new THREE.BufferAttribute(bSize, 1));
+            
+            this.burstVel = bVel;
+            this.burstLife = bLife;
+            this.burstIndex = 0;
+            
+            const burstMat = new THREE.ShaderMaterial({
+                uniforms: { time: { value: 0 } },
+                vertexShader: `
+                    attribute float size;
+                    attribute vec3 color;
+                    varying vec3 vColor;
+                    
+                    void main() {
+                        vColor = color;
+                        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+                        gl_PointSize = size * (250.0 / -mv.z);
+                        gl_Position = projectionMatrix * mv;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    
+                    void main() {
+                        float d = length(gl_PointCoord - 0.5);
+                        if (d > 0.5) discard;
+                        
+                        float alpha = 1.0 - smoothstep(0.0, 0.5, d);
+                        alpha = pow(alpha, 1.4);
+                        
+                        float core = 1.0 - smoothstep(0.0, 0.15, d);
+                        vec3 col = vColor + vec3(1.0) * core * 0.5;
+                        
+                        gl_FragColor = vec4(col, alpha * 0.9);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            
+            this.burstParticles = new THREE.Points(this.burstGeo, burstMat);
+            this.scene.add(this.burstParticles);
+            
+            // ═══ OUTER AMBIENT DUST ═══
+            this.dustCount = 3000;
+            this.dustGeo = new THREE.BufferGeometry();
+            
+            const dPos = new Float32Array(this.dustCount * 3);
+            const dCol = new Float32Array(this.dustCount * 3);
+            const dSize = new Float32Array(this.dustCount);
+            
+            for (let i = 0; i < this.dustCount; i++) {
+                const r = 400 + Math.random() * 500;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                
+                dPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+                dPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+                dPos[i*3+2] = r * Math.cos(phi);
+                
+                dCol[i*3] = 0.2 + Math.random() * 0.1;
+                dCol[i*3+1] = 0.18 + Math.random() * 0.08;
+                dCol[i*3+2] = 0.15 + Math.random() * 0.05;
+                
+                dSize[i] = 0.5 + Math.random() * 1.0;
+            }
+            
+            this.dustGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+            this.dustGeo.setAttribute('color', new THREE.BufferAttribute(dCol, 3));
+            this.dustGeo.setAttribute('size', new THREE.BufferAttribute(dSize, 1));
+            
+            const dustMat = new THREE.ShaderMaterial({
+                uniforms: { time: { value: 0 }, audioLevel: { value: 0 } },
+                vertexShader: `
+                    attribute float size;
+                    attribute vec3 color;
+                    uniform float time;
+                    uniform float audioLevel;
+                    varying vec3 vColor;
+                    varying float vAlpha;
+                    
+                    void main() {
+                        vColor = color;
+                        vec3 p = position;
+                        
+                        float angle = time * 0.02 + length(p) * 0.0005;
+                        float c = cos(angle), s = sin(angle);
+                        vec3 rotated = vec3(p.x * c - p.z * s, p.y, p.x * s + p.z * c);
+                        
+                        vec4 mv = modelViewMatrix * vec4(rotated, 1.0);
+                        
+                        vAlpha = 0.15 + audioLevel * 0.15;
+                        gl_PointSize = size * (150.0 / -mv.z);
+                        gl_Position = projectionMatrix * mv;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    varying float vAlpha;
+                    
+                    void main() {
+                        float d = length(gl_PointCoord - 0.5);
+                        if (d > 0.5) discard;
+                        float alpha = (1.0 - d * 2.0) * vAlpha;
+                        gl_FragColor = vec4(vColor, alpha);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            
+            this.dustParticles = new THREE.Points(this.dustGeo, dustMat);
+            this.scene.add(this.dustParticles);
+            
+            window.onresize = () => {
+                this.camera.aspect = innerWidth / innerHeight;
+                this.camera.updateProjectionMatrix();
+                this.renderer.setSize(innerWidth, innerHeight);
+            };
+        }
+        
+        emitBurst(hue, type, intensity) {
+            const pos = this.burstGeo.attributes.position.array;
+            const col = this.burstGeo.attributes.color.array;
+            const size = this.burstGeo.attributes.size.array;
+            
+            const burstAmount = 100 + Math.floor(intensity * 150);
+            
+            for (let i = 0; i < burstAmount; i++) {
+                const idx = this.burstIndex % this.burstCount;
+                const i3 = idx * 3;
+                
+                // Spawn on sphere surface
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const r = this.sphereRadius * (0.9 + Math.random() * 0.2);
+                
+                pos[i3] = r * Math.sin(phi) * Math.cos(theta);
+                pos[i3+1] = r * Math.sin(phi) * Math.sin(theta);
+                pos[i3+2] = r * Math.cos(phi);
+                
+                // Velocity - outward from center
+                const speed = 3 + Math.random() * 5 + intensity * 4;
+                const dir = { x: pos[i3], y: pos[i3+1], z: pos[i3+2] };
+                const len = Math.sqrt(dir.x*dir.x + dir.y*dir.y + dir.z*dir.z);
+                
+                this.burstVel[i3] = (dir.x / len) * speed;
+                this.burstVel[i3+1] = (dir.y / len) * speed + (type === 'major' ? 1 : -0.5);
+                this.burstVel[i3+2] = (dir.z / len) * speed;
+                
+                // Color
+                const rgb = this.hslToRgb(hue, 0.7, 0.6);
+                col[i3] = rgb[0];
+                col[i3+1] = rgb[1];
+                col[i3+2] = rgb[2];
+                
+                size[idx] = 3 + Math.random() * 5;
+                this.burstLife[idx] = 1.0;
+                
+                this.burstIndex++;
+            }
+            
+            this.burstGeo.attributes.position.needsUpdate = true;
+            this.burstGeo.attributes.color.needsUpdate = true;
+            this.burstGeo.attributes.size.needsUpdate = true;
+        }
+        
+        updateVisuals(dt) {
+            const time = performance.now() * 0.001;
+            
+            // Smooth radius transition
+            this.sphereRadius += (this.targetRadius - this.sphereRadius) * 0.05;
+            
+            // Update sphere
+            const sphereMat = this.sphereParticles.material;
+            sphereMat.uniforms.time.value = time;
+            sphereMat.uniforms.audioLevel.value = this.audioSmooth;
+            sphereMat.uniforms.radius.value = this.sphereRadius;
+            sphereMat.uniforms.spread.value = this.gestureSmooth.spread;
+            sphereMat.uniforms.activeChords.value = this.activeChords.size / 5;
+            
+            // Update burst particles
+            const bPos = this.burstGeo.attributes.position.array;
+            const bCol = this.burstGeo.attributes.color.array;
+            const bSize = this.burstGeo.attributes.size.array;
+            
+            for (let i = 0; i < this.burstCount; i++) {
+                if (this.burstLife[i] <= 0) continue;
+                
+                const i3 = i * 3;
+                
+                // Apply velocity
+                const audioBoost = 1 + this.audioSmooth * 1.5;
+                bPos[i3] += this.burstVel[i3] * audioBoost;
+                bPos[i3+1] += this.burstVel[i3+1] * audioBoost;
+                bPos[i3+2] += this.burstVel[i3+2] * audioBoost;
+                
+                // Decay
+                this.burstVel[i3] *= 0.97;
+                this.burstVel[i3+1] *= 0.97;
+                this.burstVel[i3+2] *= 0.97;
+                
+                this.burstLife[i] -= 0.012;
+                
+                bCol[i3] *= 0.995;
+                bCol[i3+1] *= 0.995;
+                bCol[i3+2] *= 0.995;
+                
+                bSize[i] *= 0.99;
+                
+                if (this.burstLife[i] <= 0) {
+                    bPos[i3] = bPos[i3+1] = bPos[i3+2] = 0;
+                    bSize[i] = 0;
+                }
+            }
+            
+            this.burstGeo.attributes.position.needsUpdate = true;
+            this.burstGeo.attributes.color.needsUpdate = true;
+            this.burstGeo.attributes.size.needsUpdate = true;
+            
+            // Update dust
+            this.dustParticles.material.uniforms.time.value = time;
+            this.dustParticles.material.uniforms.audioLevel.value = this.audioSmooth;
+            
+            // Camera motion
+            this.camera.position.x = Math.sin(time * 0.1) * 30;
+            this.camera.position.y = Math.cos(time * 0.08) * 20;
+            this.camera.lookAt(0, 0, 0);
+            
+            // Gradually return to base radius when no chords playing
+            if (this.activeChords.size === 0) {
+                this.targetRadius += (200 - this.targetRadius) * 0.01;
+            }
+        }
+        
+        hslToRgb(h, s, l) {
+            const c = (1 - Math.abs(2 * l - 1)) * s;
+            const x = c * (1 - Math.abs((h * 6) % 2 - 1));
+            const m = l - c / 2;
+            
+            let r, g, b;
+            const hh = ((h % 1) + 1) % 1 * 6;
+            if (hh < 1) { r = c; g = x; b = 0; }
+            else if (hh < 2) { r = x; g = c; b = 0; }
+            else if (hh < 3) { r = 0; g = c; b = x; }
+            else if (hh < 4) { r = 0; g = x; b = c; }
+            else if (hh < 5) { r = x; g = 0; b = c; }
+            else { r = c; g = 0; b = x; }
+            
+            return [r + m, g + m, b + m];
+        }
+        
+        // ══════════════════════════════════════════════════════════════════════
+        // HAND TRACKING
+        // ══════════════════════════════════════════════════════════════════════
+        
+        async initHands() {
+            const video = document.getElementById('webcam');
+            const canvas = document.getElementById('hand-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: { width: 640, height: 480 }
+            });
+            video.srcObject = stream;
+            
+            await new Promise(r => video.onloadedmetadata = r);
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            const hands = new Hands({
+                locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`
+            });
+            
+            hands.setOptions({
+                maxNumHands: 2,
+                modelComplexity: 1,
+                minDetectionConfidence: 0.6,
+                minTrackingConfidence: 0.6
+            });
+            
+            hands.onResults(r => this.onHands(r, ctx, canvas));
+            
+            const cam = new Camera(video, {
+                onFrame: async () => await hands.send({ image: video }),
+                width: 640, height: 480
+            });
+            cam.start();
+        }
+        
+        onHands(results, ctx, canvas) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            this.hands.left = null;
+            this.hands.right = null;
+            
+            if (results.multiHandLandmarks?.length) {
+                document.getElementById('dot').classList.add('active');
+                document.getElementById('status').textContent = 'PLAYING';
+                
+                results.multiHandLandmarks.forEach((lm, idx) => {
+                    const label = results.multiHandedness[idx].label;
+                    this.drawHand(ctx, lm, canvas, label);
+                    
+                    const data = this.processLandmarks(lm);
+                    if (label === 'Right') this.hands.left = data;
+                    else this.hands.right = data;
+                });
+                
+                this.processGestures();
+                this.processFingers();
+                
+            } else {
+                document.getElementById('dot').classList.remove('active');
+                document.getElementById('status').textContent = 'WAITING';
+                document.getElementById('gesture-hint').textContent = '—';
+                document.getElementById('gesture-hint').classList.remove('active');
+                
+                for (const [key] of this.activeChords) {
+                    const [h, f] = key.split('-');
+                    this.releaseChord(h, parseInt(f));
+                }
+                
+                this.fingers.left = [0,0,0,0,0];
+                this.fingers.right = [0,0,0,0,0];
+                this.updateFingerUI();
+            }
+        }
+        
+        processLandmarks(lm) {
+            const wrist = lm[0];
+            const indexMcp = lm[5];
+            const pinkyMcp = lm[17];
+            const middleMcp = lm[9];
+            
+            const palm = {
+                x: (wrist.x + indexMcp.x + pinkyMcp.x + middleMcp.x) / 4,
+                y: (wrist.y + indexMcp.y + pinkyMcp.y + middleMcp.y) / 4
+            };
+            
+            const rotation = Math.atan2(indexMcp.y - pinkyMcp.y, indexMcp.x - pinkyMcp.x);
+            const normRotation = (rotation + Math.PI) / (Math.PI * 2);
+            
+            const fingers = [
+                this.isThumbExtended(lm),
+                this.isFingerExtended(lm, 8, 6, 5),
+                this.isFingerExtended(lm, 12, 10, 9),
+                this.isFingerExtended(lm, 16, 14, 13),
+                this.isFingerExtended(lm, 20, 18, 17)
+            ];
+            
+            return { palm, rotation: normRotation, fingers, landmarks: lm };
+        }
+        
+        isThumbExtended(lm) {
+            // Simple and reliable: compare thumb tip (4) to thumb IP (3) 
+            // relative to the index finger MCP (5) along the x-axis.
+            // When thumb is extended, the tip sticks out further than the IP joint.
+            // When curled, the tip folds back closer to (or past) the IP joint.
+            
+            // Use z-depth as secondary: extended thumb tip comes toward camera
+            const tip = lm[4], ip = lm[3], mcp = lm[2];
+            const indexMcp = lm[5];
+            
+            // Distance from tip to index MCP vs distance from IP to index MCP
+            const tipDist = Math.sqrt((tip.x - indexMcp.x)**2 + (tip.y - indexMcp.y)**2);
+            const ipDist = Math.sqrt((ip.x - indexMcp.x)**2 + (ip.y - indexMcp.y)**2);
+            
+            return tipDist > ipDist * 1.1;
+        }
+        
+        isFingerExtended(lm, tip, pip, mcp) {
+            const tipLm = lm[tip], pipLm = lm[pip], mcpLm = lm[mcp];
+            const dip = lm[tip - 1]; // DIP is always tip - 1
+            const wrist = lm[0];
+            
+            // Signal 1: Classic tip-above-PIP check (with adaptive threshold)
+            const handSize = Math.sqrt((lm[0].x - lm[9].x)**2 + (lm[0].y - lm[9].y)**2) || 0.1;
+            const tipAbovePip = pipLm.y - tipLm.y; // positive = tip is above pip
+            const normalizedLift = tipAbovePip / handSize;
+            
+            // Signal 2: Curl angle at PIP joint
+            const v1 = { x: mcpLm.x - pipLm.x, y: mcpLm.y - pipLm.y, z: (mcpLm.z||0) - (pipLm.z||0) };
+            const v2 = { x: tipLm.x - pipLm.x, y: tipLm.y - pipLm.y, z: (tipLm.z||0) - (pipLm.z||0) };
+            const dotP = v1.x*v2.x + v1.y*v2.y + v1.z*v2.z;
+            const mag1 = Math.sqrt(v1.x*v1.x + v1.y*v1.y + v1.z*v1.z) || 0.001;
+            const mag2 = Math.sqrt(v2.x*v2.x + v2.y*v2.y + v2.z*v2.z) || 0.001;
+            const curlAngle = Math.acos(Math.min(1, Math.max(-1, dotP / (mag1 * mag2))));
+            
+            // Signal 3: Tip-to-wrist distance vs MCP-to-wrist distance
+            const tipToWrist = Math.sqrt((tipLm.x-wrist.x)**2 + (tipLm.y-wrist.y)**2);
+            const mcpToWrist = Math.sqrt((mcpLm.x-wrist.x)**2 + (mcpLm.y-wrist.y)**2);
+            const reachRatio = mcpToWrist > 0.001 ? tipToWrist / mcpToWrist : 0;
+            
+            // Combined voting: 2 of 3 signals must agree for robustness
+            let votes = 0;
+            if (normalizedLift > 0.08) votes++;    // tip clearly above PIP relative to hand size
+            if (curlAngle > 2.4) votes++;           // ~137 degrees = fairly uncurled
+            if (reachRatio > 1.15) votes++;          // tip extends beyond MCP distance from wrist
+            
+            return votes >= 2;
+        }
+        
+        processGestures() {
+            const now = Date.now();
+            const dt = Math.max(16, now - this.prevPos.t) / 1000;
+            
+            const lp = this.hands.left?.palm || { x: 0.3, y: 0.5 };
+            const rp = this.hands.right?.palm || { x: 0.7, y: 0.5 };
+            const lr = this.hands.left?.rotation || 0.5;
+            const rr = this.hands.right?.rotation || 0.5;
+            
+            const dist = Math.sqrt((rp.x - lp.x) ** 2 + (rp.y - lp.y) ** 2);
+            this.gestureTarget.spread = Math.min(1, Math.max(0, (dist - 0.1) * 1.4));
+            this.gestureTarget.height = Math.min(1, Math.max(0, 1 - (lp.y + rp.y) / 2));
+            this.gestureTarget.rotation = (lr + rr) / 2;
+            
+            const lv = Math.sqrt((lp.x - this.prevPos.left.x)**2 + (lp.y - this.prevPos.left.y)**2) / dt;
+            const rv = Math.sqrt((rp.x - this.prevPos.right.x)**2 + (rp.y - this.prevPos.right.y)**2) / dt;
+            this.gestureTarget.velocity = Math.min(1, (lv + rv) * 1.5);
+            
+            this.gestureSmooth.spread += (this.gestureTarget.spread - this.gestureSmooth.spread) * 0.12;
+            this.gestureSmooth.height += (this.gestureTarget.height - this.gestureSmooth.height) * 0.15;
+            this.gestureSmooth.rotation += (this.gestureTarget.rotation - this.gestureSmooth.rotation) * 0.1;
+            this.gestureSmooth.velocity += (this.gestureTarget.velocity - this.gestureSmooth.velocity) * 0.2;
+            
+            this.prevPos.left = { ...lp };
+            this.prevPos.right = { ...rp };
+            this.prevPos.t = now;
+            
+            this.updateGestureHint();
+            this.updateAudio();
+        }
+        
+        updateGestureHint() {
+            const hints = [];
+            if (this.gestureSmooth.spread > 0.7) hints.push('FORTE');
+            else if (this.gestureSmooth.spread < 0.25) hints.push('PIANO');
+            
+            if (this.gestureSmooth.height > 0.65) hints.push('BRIGHT');
+            else if (this.gestureSmooth.height < 0.35) hints.push('WARM');
+            
+            if (Math.abs(this.gestureSmooth.rotation - 0.5) > 0.15) hints.push('VIBRATO');
+            
+            const el = document.getElementById('gesture-hint');
+            if (hints.length) {
+                el.textContent = hints.join(' · ');
+                el.classList.add('active');
+            } else {
+                el.textContent = '—';
+                el.classList.remove('active');
+            }
+        }
+        
+        processFingers() {
+            const now = Date.now();
+            const lf = this.hands.left?.fingers || [false,false,false,false,false];
+            const rf = this.hands.right?.fingers || [false,false,false,false,false];
+            
+            for (let i = 0; i < 5; i++) {
+                // Thumb gets extra debounce time
+                const debounce = i === 0 ? this.thumbDebounce : this.fingerDebounce;
+                
+                const leftTarget = lf[i] ? 1 : 0;
+                if (leftTarget !== this.fingers.left[i]) {
+                    if (now - this.fingerTimers.left[i] > debounce) {
+                        if (leftTarget && !this.fingers.left[i]) this.playChord('left', i);
+                        else if (!leftTarget && this.fingers.left[i]) this.releaseChord('left', i);
+                        this.fingers.left[i] = leftTarget;
+                        this.fingerTimers.left[i] = now;
+                    }
+                } else {
+                    this.fingerTimers.left[i] = now;
+                }
+                
+                const rightTarget = rf[i] ? 1 : 0;
+                if (rightTarget !== this.fingers.right[i]) {
+                    if (now - this.fingerTimers.right[i] > debounce) {
+                        if (rightTarget && !this.fingers.right[i]) this.playChord('right', i);
+                        else if (!rightTarget && this.fingers.right[i]) this.releaseChord('right', i);
+                        this.fingers.right[i] = rightTarget;
+                        this.fingerTimers.right[i] = now;
+                    }
+                } else {
+                    this.fingerTimers.right[i] = now;
+                }
+            }
+            
+            this.updateFingerUI();
+        }
+        
+        updateFingerUI() {
+            document.querySelectorAll('#left-fingers .finger').forEach((el, i) => {
+                el.classList.toggle('active', this.fingers.left[i] === 1);
+            });
+            document.querySelectorAll('#right-fingers .finger').forEach((el, i) => {
+                el.classList.toggle('active', this.fingers.right[i] === 1);
+            });
+        }
+        
+        drawHand(ctx, lm, canvas, label) {
+            const conns = [
+                [0,1],[1,2],[2,3],[3,4],
+                [0,5],[5,6],[6,7],[7,8],
+                [0,9],[9,10],[10,11],[11,12],
+                [0,13],[13,14],[14,15],[15,16],
+                [0,17],[17,18],[18,19],[19,20],
+                [5,9],[9,13],[13,17]
+            ];
+            
+            const hand = label === 'Right' ? 'left' : 'right';
+            const col = label === 'Right' ? 'rgba(255,180,120,0.4)' : 'rgba(120,200,200,0.4)';
+            
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 1.5;
+            
+            conns.forEach(([a, b]) => {
+                ctx.beginPath();
+                ctx.moveTo(lm[a].x * canvas.width, lm[a].y * canvas.height);
+                ctx.lineTo(lm[b].x * canvas.width, lm[b].y * canvas.height);
+                ctx.stroke();
+            });
+            
+            [4,8,12,16,20].forEach((t, i) => {
+                const active = this.fingers[hand][i];
+                ctx.beginPath();
+                ctx.arc(lm[t].x * canvas.width, lm[t].y * canvas.height, active ? 4 : 2, 0, Math.PI * 2);
+                ctx.fillStyle = active ? '#ffc080' : col;
+                ctx.fill();
+            });
+        }
+        
+        // ══════════════════════════════════════════════════════════════════════
+        // ANIMATION LOOP
+        // ══════════════════════════════════════════════════════════════════════
+        
+        animate() {
+            if (!this.running) return;
+            requestAnimationFrame(() => this.animate());
+            
+            this.updateVisuals(1/60);
+            this.renderer.render(this.scene, this.camera);
+        }
+    }
+    
+    // Initialize
+    new HarmonicField();
+    </script>
+</body>
+</html>
