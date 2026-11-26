@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C1A17">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dorsa</title>
+
+  <!-- Link preview (WhatsApp, Telegram, iMessage).
+       Once the site is live, put the full address in front of images/preview.jpg in BOTH image tags,
+       e.g. https://your-name.github.io/your-repo/images/preview.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dorsa">
+  <meta property="og:image" content="images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dorsa by the sea">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dorsa">
+  <meta name="twitter:image" content="images/preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Inter:opsz,wght@14..32,400..500&display=swap">
+  <link rel="preload" as="image" href="images/hero-960.webp" imagesrcset="images/hero-640.webp 640w, images/hero-960.webp 960w, images/hero-1072.webp 1072w" imagesizes="100vw">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js', 'is-gated');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- ============ 0. Start screen: the microphone is asked for first ============ -->
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-name">
+  <img class="gate__bg" src="images/hero-640.webp" alt="" width="640" height="643" aria-hidden="true">
+  <div class="gate__panel gate__panel--start">
+    <p class="gate__name" id="gate-name">Dorsa</p>
+    <p class="gate__text">Near the end, there's a moment that needs your breath. Allow the microphone to begin. Nothing is recorded or sent anywhere.</p>
+    <button class="gate__btn" type="button" data-gate="begin">Begin</button>
+  </div>
+  <div class="gate__panel gate__panel--denied" hidden>
+    <p class="gate__title">The microphone is still off</p>
+    <p class="gate__text">It's only needed for one small moment near the end. To turn it on:</p>
+    <ol class="gate__steps">
+      <li>Tap the page menu in the address bar</li>
+      <li>Tap <strong>Website Settings</strong></li>
+      <li>Set <strong>Microphone</strong> to <strong>Allow</strong></li>
+    </ol>
+    <button class="gate__btn" type="button" data-gate="retry">Try again</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ 1 + 2. Opening and photos (one pinned, scroll-driven film) ============ -->
+  <section class="film" id="film" aria-label="Dorsa">
+    <div class="film__stage">
+
+      <figure class="frame frame--hero" data-pos="58% 30%" data-pos-wide="50% 24%">
+        <div class="frame__media">
+          <img class="frame__img" src="images/hero-960.webp"
+               srcset="images/hero-640.webp 640w, images/hero-960.webp 960w, images/hero-1072.webp 1072w"
+               sizes="100vw" width="1072" height="1077" fetchpriority="high" decoding="async"
+               alt="Dorsa by the sea, one hand in her hair">
+        </div>
+        <div class="frame__fade"></div>
+        <div class="frame__shade"></div>
+      </figure>
+
+      <figure class="frame" data-pos="50% 50%" data-pos-wide="50% 50%">
+        <img class="frame__backdrop" src="images/elevator-blur.webp" alt="" aria-hidden="true" width="200" height="267">
+        <div class="frame__media">
+          <img class="frame__img" src="images/elevator-640.webp"
+               srcset="images/elevator-640.webp 640w, images/elevator-960.webp 960w"
+               sizes="100vw" width="960" height="1280" loading="lazy" decoding="async"
+               alt="Dorsa and two friends taking a mirror selfie in a lift">
+        </div>
+        <div class="frame__shade"></div>
+      </figure>
+
+      <!-- 02: a short clip, played by her scroll -->
+      <figure class="frame frame--clip" data-pos="50% 40%" data-pos-wide="50% 40%" data-clip-length="4.85">
+        <img class="frame__backdrop" src="images/clip02-blur.webp" alt="" aria-hidden="true" width="200" height="355">
+        <div class="frame__media">
+          <img class="frame__img" src="images/clip02-start.webp" data-still="images/clip02-still.webp"
+               width="1216" height="2160" loading="lazy" decoding="async"
+               alt="Dorsa looking down, her hair falling around her face, then breaking into a small smile">
+          <video class="frame__img frame__video" muted playsinline preload="auto" width="1216" height="2160" aria-hidden="true" tabindex="-1" data-src="videos/02.mp4"></video>
+        </div>
+        <div class="frame__shade"></div>
+      </figure>
+
+      <figure class="frame" data-pos="40% 45%" data-pos-wide="50% 45%">
+        <img class="frame__backdrop" src="images/cafe-blur.webp" alt="" aria-hidden="true" width="200" height="311">
+        <div class="frame__media">
+          <img class="frame__img" data-srcset="images/cafe-640.webp 640w, images/cafe-966.webp 966w"
+               sizes="100vw" width="966" height="1500" loading="lazy" decoding="async"
+               alt="Dorsa and a friend cheek to cheek in a café">
+        </div>
+        <div class="frame__shade"></div>
+      </figure>
+
+      <figure class="frame" data-pos="48% 50%" data-pos-wide="50% 50%">
+        <img class="frame__backdrop" src="images/gift-blur.webp" alt="" aria-hidden="true" width="200" height="268">
+        <div class="frame__media">
+          <img class="frame__img" data-srcset="images/gift-640.webp 640w, images/gift-960.webp 960w, images/gift-1206.webp 1206w"
+               sizes="100vw" width="1206" height="1615" loading="lazy" decoding="async"
+               alt="Dorsa in a mirror selfie beside someone holding up a gift bag">
+        </div>
+        <div class="frame__shade"></div>
+      </figure>
+
+      <figure class="frame" data-pos="62% 50%" data-pos-wide="50% 50%">
+        <img class="frame__backdrop" src="images/backstage-blur.webp" alt="" aria-hidden="true" width="200" height="150">
+        <div class="frame__media">
+          <img class="frame__img" data-srcset="images/backstage-640.webp 640w, images/backstage-960.webp 960w, images/backstage-1280.webp 1280w"
+               sizes="100vw" width="1280" height="960" loading="lazy" decoding="async"
+               alt="Dorsa taking a selfie backstage with friends, one of them holding a flute">
+        </div>
+        <div class="frame__shade"></div>
+      </figure>
+
+      <!-- The quiet before the moment -->
+      <div class="film__hush" aria-hidden="true"></div>
+
+      <!-- 07: the moment, played by her scroll -->
+      <figure class="moment" aria-label="Dorsa playing the flute on stage, turning towards the flautist beside her">
+        <div class="moment__media">
+          <img class="moment__poster" src="images/moment-start.webp" alt="" width="2048" height="1080" decoding="async">
+          <video class="moment__video" muted playsinline preload="auto" width="2048" height="1080" aria-hidden="true" tabindex="-1" data-src="videos/moment.mp4"></video>
+        </div>
+        <div class="moment__media moment__media--final" aria-hidden="true">
+          <img class="moment__poster" src="images/moment-hold.webp" alt="" width="2048" height="1080" loading="lazy" decoding="async">
+        </div>
+        <div class="moment__vignette" aria-hidden="true"></div>
+      </figure>
+
+      <div class="hero-text">
+        <h1 class="name" aria-label="Dorsa"><span class="name__l" style="--i:0" aria-hidden="true">D</span><span class="name__l" style="--i:1" aria-hidden="true">o</span><span class="name__l" style="--i:2" aria-hidden="true">r</span><span class="name__l" style="--i:3" aria-hidden="true">s</span><span class="name__l" style="--i:4" aria-hidden="true">a</span></h1>
+        <!-- Your line under her name goes inside this <p> (it stays hidden while empty). -->
+        <p class="hero-line"></p>
+      </div>
+
+      <div class="film__progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. The bouquet (flowers are placed by script.js) ============ -->
+  <section class="bouquet" id="bouquet" aria-label="Flowers">
+    <div class="bouquet__stage">
+      <div class="bouquet__arr" role="img" aria-label="A bouquet of lilies with white roses, blossom and baby's breath, tied with a blue ribbon and a tag that says Dorsa">
+        <svg class="ribbon" viewBox="0 0 1000 1300" aria-hidden="true">
+          <g class="ribbon__knot-group">
+            <line class="ribbon__string" x1="0" y1="0" x2="0" y2="0"/>
+            <path class="ribbon__shadow" pathLength="1" d="M-58 -26 Q0 -6 58 -26 M-60 8 Q0 28 60 8"/>
+            <path class="ribbon__band" data-from="0" data-to=".36" pathLength="1" d="M-58 -26 Q0 -6 58 -26 M-60 8 Q0 28 60 8"/>
+            <path class="ribbon__band" data-from=".3" data-to=".76" pathLength="1" d="M0 -8 C-46 -70 -132 -58 -118 -6 C-108 30 -44 22 0 -8 C46 -70 132 -58 118 -6 C108 30 44 22 0 -8"/>
+            <path class="ribbon__band" data-from=".68" data-to="1" pathLength="1" d="M-6 -2 C-22 50 -46 104 -84 160 M6 -2 C26 52 52 104 96 152"/>
+            <ellipse class="ribbon__knot" cx="0" cy="-8" rx="17" ry="13"/>
+          </g>
+        </svg>
+      </div>
+      <div class="tag" aria-hidden="true"><span class="tag__face">Dorsa</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. The letter ============ -->
+  <section class="letter" id="letter" aria-label="A letter">
+    <div class="letter__stage">
+      <div class="env-ghost" aria-hidden="true"></div>
+      <div class="env-shadow" aria-hidden="true"></div>
+      <div class="env-back" aria-hidden="true"></div>
+      <div class="flap" aria-hidden="true"><span class="flap__face flap__out"></span><span class="flap__face flap__in"></span></div>
+      <div class="sheet">
+        <div class="sheet__inner">
+          <img class="pressed" src="images/lily-pressed.webp" alt="A pressed pink lily" width="516" height="772" loading="lazy" decoding="async">
+          <p class="salute">Dear Dorsa,</p>
+        </div>
+      </div>
+      <div class="env-front" aria-hidden="true"></div>
+      <button class="seal" type="button" aria-label="Open the letter"><span aria-hidden="true">D</span></button>
+    </div>
+  </section>
+
+  <article class="reading" aria-label="The letter">
+    <div class="reading__inner">
+      <p class="has-initial"><span class="initial">I<svg class="initial__swash" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M36 118 C 12 112, 4 94, 14 78 S 32 50, 18 36 C 8 27, 12 13, 23 11 C 30 10, 32 18, 25 21"/></svg></span> have been trying to find a proper way to put certain things into words, although I am beginning to suspect that some things were never particularly meant to be explained.</p>
+      <p>You know, it is rather peculiar how two people can become part of each other's lives. There is rarely a precise moment when it happens. No announcement, no defining scene, no particular midnight that suddenly changes everything. It happens somewhere between conversations, <span class="deco" data-deco="hl">familiar silences, shared laughter</span>, unexpected moments, and all the little things that, at the time, seem almost ordinary.</p>
+      <p>And then, one day, you realise that someone has become considerably more significant to you than you could have anticipated.</p>
+      <p>I think ours has been a rather interesting story in that regard.</p>
+      <p>We've known each other through different versions of ourselves, through changing seasons, different circumstances, and countless little moments. And somehow, amidst all of that, there is still <span class="deco" data-deco="ul">something remarkably familiar about having you around</span>.</p>
+      <p>I don't think I have ever been particularly good at explaining what certain people mean to me. Sometimes I find myself choosing my words a little more carefully, because there is considerably more behind those words than I know how to convey.</p>
+      <p><span class="deco" data-deco="hl">There are conversations I remember long after they have ended.</span> Little things you say that occasionally find their way back into my thoughts without any particular invitation. Moments that might have seemed entirely insignificant to you, yet somehow stayed with me.</p>
+      <p>And I suppose that is one of the peculiar things about your place in my life: you have become part of a collection of thoughts, memories, and feelings that I wouldn't quite know how to put into any conventional description.</p>
+      <div class="press press--blossom" aria-hidden="true"><img src="images/press-blossom.webp" alt="" width="361" height="320" loading="lazy" decoding="async"></div>
+      <p>I don't want to turn something genuine into a collection of grand statements. I don't think it needs that. Some connections are far more interesting when they are allowed to be what they are, without being squeezed into the nearest available definition.</p>
+      <p>What I do know is that <span class="deco" data-deco="ul">your presence matters to me</span>. That I genuinely enjoy discovering the different little dimensions of who you are. That there is something particularly meaningful about getting to know someone beyond the version of them that everyone else gets to see.</p>
+      <p>And I hope you know that you never have to be anything other than yourself around me. Not a more polished version, not a perpetually happy one, not someone who always has everything figured out. Just you, in all your wonderfully human contradictions.</p>
+      <p>As another year begins for you, I hope it brings you closer to everything you have quietly been working towards. I hope you encounter things that challenge your perspective, people who appreciate your individuality, and experiences that make you discover parts of yourself you hadn't met yet.</p>
+      <p>And selfishly, perhaps, I hope there will be many more little moments for us to look back on. More conversations that wander somewhere unexpected, <span class="deco" data-deco="hl">more laughter over things nobody else would understand</span>, more memories that we don't realise are becoming memories until much later.</p>
+      <p>I don't know exactly what the future has written for either of us, and perhaps that is part of what makes it interesting.</p>
+      <div class="press press--gypsophila" aria-hidden="true"><img src="images/press-gypsophila.webp" alt="" width="253" height="420" loading="lazy" decoding="async"></div>
+      <p>But I do know that I am glad paths crossed, that our story has taken the shape it has, and that somewhere along the way, you became someone whose presence I genuinely wouldn't want to take for granted.</p>
+      <p>So here's to you, <span class="deco" data-deco="circle">Dorsa</span>.</p>
+      <p>To everything you already are, everything you are becoming, and all the wonderful things that are still waiting to find their way to you.</p>
+      <p>And if there is one thing I hope you take away from this little letter, it is that your existence has made a difference in someone's world in ways that are not always particularly easy to articulate.</p>
+      <p><span class="deco" data-deco="hl">Mine, to be precise.</span></p>
+      <p>Happy birthday.</p>
+      <p>And thank you for being <span class="deco" data-deco="ul">a rather extraordinary part of my story</span>.</p>
+      <div class="sign">
+        <!-- Your sign-off (e.g. "With love,") goes inside this <p> (it stays hidden while empty). -->
+        <p class="sign__off"></p>
+        <p class="sign__name">Izadyar Jalalipour</p>
+      </div>
+      <div class="press press--rose" aria-hidden="true"><img src="images/press-rose.webp" alt="" width="380" height="366" loading="lazy" decoding="async"></div>
+    </div>
+  </article>
+
+  <!-- ============ 5. The candles ============ -->
+  <section class="cake" id="candles" aria-label="Candles">
+    <div class="cake__stage">
+      <canvas class="cake__canvas" aria-hidden="true"></canvas>
+      <div class="cake__hold" role="button" tabindex="0" aria-label="Press and hold to blow out the candles"></div>
+      <div class="cake__ui">
+        <p class="cake__line">Make a wish, then blow gently toward your phone.</p>
+        <p class="cake__alt">or hold the candles</p>
+        <p class="cake__hint" aria-live="polite"></p>
+      </div>
+      <div class="cake__after" hidden>
+        <p class="cake__big">Happy birthday, Dorsa.</p>
+        <!-- Your final line goes inside this <p> (it stays hidden while empty). -->
+        <p class="cake__last"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div class="dim" aria-hidden="true"></div>
+</body>
+</html>
