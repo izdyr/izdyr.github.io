@@ -122,6 +122,51 @@ footer button{text-decoration:underline;padding:6px 9px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
+ <style>
+#gate{position:fixed;inset:0;z-index:8;background:var(--ink);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto;transition:transform .6s cubic-bezier(.7,0,.3,1)}
+#gate.open{transform:translateY(-100%)}
+#gate form{width:100%;max-width:430px;text-align:center}
+#gate svg{width:120px}
+#gate h2{font-size:27px;margin:14px 0 20px}
+#gate input{width:100%;background:#fff;color:var(--ink);border:0;border-radius:10px;padding:14px;text-align:center;font-size:20px;font-weight:800}
+#gate input::placeholder{color:#8a96a8;font-weight:400}
+#gate p{min-height:32px;margin-top:14px;font-weight:600;color:var(--sun)}
+#gate .bad{animation:shake .3s}
+</style>
+<div id="gate" hidden>
+ <form>
+  <div id="guard"></div>
+  <h2><label for="pass">چه کسی قراره راه آزمون های سلیمه رو برای ۲۰ بچه ها هموار کنه؟</label></h2>
+  <input id="pass" placeholder="بیزیه" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  <button class="btn">بذار بیام تو</button>
+  <p role="status"></p>
+ </form>
+</div>
+<script>
+(()=>{
+ const GATE='sambas-gate-v1',gate=$('gate'),inp=$('pass'),msg=gate.querySelector('p');
+ let tries=0,passed=false;
+ try{passed=localStorage.getItem(GATE)==='1'}catch(e){}
+ if(passed)return;
+ gate.hidden=false;app.inert=true;document.body.style.overflow='hidden';
+ $('guard').innerHTML=siren('panic');
+ const clean=s=>s.replace(/ي/g,'ی').replace(/[\s\u200c.!؟?]/g,'');
+ gate.querySelector('form').onsubmit=e=>{
+  e.preventDefault();
+  const v=clean(inp.value);
+  if(!v){msg.textContent='اول جواب رو بنویس.';inp.focus();return}
+  if(!v.includes('ایزدیار')){
+   tries++;tone([210]);
+   msg.textContent=tries<2?'نه، این نبود. یه بار دیگه.':tries<4?'راهنمایی: فامیلیشه و با الف شروع میشه.':'راهنمایی آخر: ایزد... بقیه اش با خودت.';
+   inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');inp.select();return;
+  }
+  try{localStorage.setItem(GATE,'1')}catch(e){}
+  $('guard').innerHTML=siren('cool');msg.textContent='خودشه! خوش اومدی.';
+  inp.blur();tone([523,659,784,1046]);party();
+  setTimeout(()=>{gate.classList.add('open');app.inert=false;document.body.style.overflow='';setTimeout(()=>gate.remove(),700)},1000);
+ };
+})();
+</script>
 <body>
 <main id="app"></main>
 <div id="buddy" hidden></div>
