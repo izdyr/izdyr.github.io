@@ -1,0 +1,150 @@
+<style>
+.sir{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sir button{width:92px;flex:none;transition:transform .15s}
+.sir button:active{transform:scale(.86) rotate(-6deg)}
+.sir q{quotes:none;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px}
+.rank{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;border-radius:6px;padding:1px 10px}
+.eye{animation:blink 4s infinite;transform-origin:50% 42px}
+.panic{animation:wob .35s infinite}
+#buddy{position:fixed;left:12px;top:10px;width:54px;pointer-events:none;z-index:5}
+#buddy[hidden]{display:none}
+#buddy p{position:absolute;left:0;top:64px;width:max-content;max-width:230px;background:var(--ink);color:#fff;border-radius:10px;padding:7px 13px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;transform:translateY(-8px)}
+#buddy.on p{opacity:1;transform:none}
+#buddy.hop svg{animation:hop .4s}
+#buddy.sad svg{animation:shake .35s}
+.album{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 22px}
+.stk{aspect-ratio:1;display:grid;place-items:center;text-align:center;border-radius:50%;font-family:Lalezar,Tahoma;font-size:clamp(13px,3.7vw,18px);line-height:1.25;padding:8px;border:2px dashed #a9b7c1;color:#75839a}
+.stk.got{border:4px solid #fff;color:#fff;box-shadow:0 2px 5px #14213d44;transform:rotate(var(--r))}
+.clock{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:20px}
+.clock i{display:block;height:100%;background:var(--alarm);transition:width 1s linear}
+.score{font-family:Lalezar,Tahoma;font-size:58px;line-height:1.2}
+.map{width:100%;border-radius:14px;background:#d3dce1;display:block}
+.map g{cursor:pointer}
+.map circle{fill:var(--sun);stroke:var(--ink);stroke-width:3}
+.map .hit circle{fill:var(--ok)}
+.map .miss circle{fill:var(--alarm)}
+.map text{font:800 15px Vazirmatn,Tahoma;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.road{fill:none;stroke:var(--alarm);stroke-width:5;stroke-dasharray:12 8;animation:road 1s linear infinite}
+.bit{position:fixed;top:-16px;width:10px;height:16px;z-index:9;pointer-events:none}
+.by{text-align:center;font-size:8px;color:var(--soft);padding-bottom:10px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes wob{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes hop{40%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes road{to{stroke-dashoffset:-20}}
+</style>
+<div id="buddy" hidden></div>
+<div class="by">برگرفته از ذهن بیزی ایزدیار</div>
+<script>
+L[2].story[2][1]='پاسخ بزرگ ایران، فردای حمله';
+[[0,7,["هویت، فرهنگ و آینده یک تمدن","مرزها، ارتش و پایگاه های یک کشور","بازار، بانک ها و بودجه یک دولت","رسانه ها و شبکه های یک شهر"]],
+[1,2,["بی طرفی بدون قدرت کافی نیست","بی طرفی همیشه امنیت می آورد","بی طرفی باعث وابستگی می شود","بی طرفی به قدرت ربطی ندارد"]],
+[1,3,["مسیر دسترسی به هند بود","راه رسیدن به قفقاز بود","همسایه امپراتوری روم بود","متحد روسیه تزاری بود"]],
+[1,4,["تبدیل منابع به محصول باارزش تر","فروش سریع منابع به صورت خام","واگذاری معادن به کشورهای دیگر","بستن معادن برای نسل های بعد"]],
+[2,0,["زمان سازماندهی نیروها را فراهم کرد","جلوی اشغال کامل شهر را گرفت","عراق را وادار به پرداخت غرامت کرد","محاصره آبادان را همان روزها شکست"]],
+[2,3,["اشکال در نگاه و روش جنگیدن","کمبود داوطلب در میان مردم","مخالفت مجلس با ادامه جنگ","نبود نقشه از مناطق اشغالی"]],
+[3,0,["متجاوز و غرامت در آن مشخص نبود","سازمان ملل با آن مخالفت کرده بود","عراق حاضر به پذیرش آن نبود","ایران هنوز خرمشهر را پس نگرفته بود"]],
+[3,1,["دشمن آن را جدی نگرفته بود","عبور تانک از آن راحت بود","به بندر فاو نزدیک تر بود","جاده های آماده ای داشت"]],
+[3,2,["قطع راه دریایی عراق به خلیج فارس","رسیدن نیروها به جزیره مجنون","شکستن کامل محاصره آبادان","پذیرش فوری قطعنامه از سوی عراق"]],
+[3,4,["قدرت های بزرگ به عراق کمک کردند","چند کشور با عراق هم می جنگیدند","جنگ در خاک چند کشور دیگر بود","سازمان ملل به عراق نیرو داد"]],
+[3,5,["نیاز جنگ و فروش محدود خارجی ها","دستور مستقیم سازمان ملل به ایران","تصمیم برای فروش موشک به منطقه","از کار افتادن همه هواپیماها"]],
+[3,7,["قوی شدن با تکیه بر داشته های خود","خرید سلاح بیشتر از کشورهای قوی","پیمان بستن با یکی از ابرقدرت ها","دوری از هر جنگ با اعلام بی طرفی"]]
+].forEach(([l,q,o])=>L[l].quiz[q][1]=o);
+
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function siren(m){
+ const c={panic:'#f04e23',ok:'#ff9d2e',happy:'#ffc531',cool:'#22b487'}[m];
+ const eyes=m==='cool'?'<path d="M22 37h36v5a8 8 0 0 1-16 2h-4a8 8 0 0 1-16-2z" fill="#14213d"/>':`<g class="eye"><circle cx="31" cy="42" r="${m==='panic'?6:5}" fill="#fff"/><circle cx="49" cy="42" r="${m==='panic'?6:5}" fill="#fff"/><circle cx="31" cy="42" r="2.6" fill="#14213d"/><circle cx="49" cy="42" r="2.6" fill="#14213d"/></g>`;
+ const mouth=m==='panic'?'<ellipse cx="40" cy="55" rx="5" ry="4" fill="#14213d"/>':'<path d="M32 52q8 8 16 0" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 80 78" aria-hidden="true"><g class="${m==='panic'?'panic':''}" style="transform-origin:40px 70px"><path d="M40 3v8M14 12l6 7M66 12l-6 7" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M16 64V41a24 24 0 0 1 48 0v23z" fill="${c}"/>${eyes}${mouth}<rect x="9" y="62" width="62" height="13" rx="4" fill="#56627a"/></g></svg>`;
+}
+const mood=()=>{const g=total();return g<20?'panic':g<55?'ok':g<88?'happy':'cool'};
+const buddy=document.getElementById('buddy');let hush;
+function talk(t,cls){
+ buddy.innerHTML=siren(cls==='sad'?'ok':'happy')+`<p>${t}</p>`;
+ buddy.className='';void buddy.offsetWidth;buddy.className='on '+(cls||'hop');
+ clearTimeout(hush);hush=setTimeout(()=>buddy.classList.remove('on'),1900);
+}
+function party(){
+ if(calm)return;
+ for(let i=0;i<45;i++){const b=document.createElement('i');b.className='bit';b.style.left=Math.random()*100+'vw';b.style.background=one(['#f04e23','#ffc531','#0a7d5c','#14213d']);document.body.append(b);
+ b.animate([{transform:'none'},{transform:`translate(${Math.random()*160-80}px,110vh) rotate(${Math.random()*1000}deg)`}],{duration:1500+Math.random()*1400,easing:'cubic-bezier(.3,.2,.7,1)'}).onfinish=()=>b.remove()}
+}
+
+const STK=[['story','قصه خون','داستان یک درس رو تموم کن','#f04e23'],['five','۵ پشت هم','۵ جواب درست پشت سر هم','#0a7d5c'],['deck','شاه کارت','همه کارت های یک درس','#2f5fa8'],['clean','بی نقص','یک آزمونک بدون غلط','#b83a6b'],['fast','برق آسا','۱۵ امتیاز توی ۶۰ ثانیه','#d97a00'],['map','نقشه خون','نقشه درس ۲ رو کامل کن','#0f7f94'],['poke','قلقلکی','یه رازه','#7a4b2a'],['boss','رئیس','آمادگی ۹۵ درصد','#14213d']];
+const own=()=>S.st||(S.st=[]);
+function stick(id){if(own().includes(id))return;own().push(id);save();const n=STK.find(s=>s[0]===id)[1];setTimeout(()=>{party();buddy.hidden=false;talk('برچسب جدید: '+n)},500)}
+function check(){
+ S.l.forEach((p,i)=>{if(p.s>=L[i].story.length)stick('story');if(Object.keys(p.k).length===L[i].cards.length)stick('deck');if(p.q===1)stick('clean')});
+ if(total()>=95)stick('boss');
+}
+
+let combo=0;const plain=tone;
+tone=function(a){
+ const play=/^#(quiz|match|order|sprint|map)/.test(location.hash);
+ if(a[0]===620&&play){
+  combo++;const up=1+.05*Math.min(combo,10);plain(a.map(f=>f*up));
+  if(combo===5)stick('five');
+  talk(combo>2?fa(combo)+' تا پشت هم!':one(['آفرین، خودشه','ترکوندی','همینه','چه تمیز زدی','دبیرت باید ببینه']));return}
+ if(a[0]===210){combo=0;talk(one(['نزدیک بود','تله بود، حالا بلدی','اشکال نداره، بعدی','خوب شد الان غلط زدی نه سر جلسه']),'sad')}
+ plain(a);
+ if(a[0]===523){party();check()}
+};
+
+const oldHome=home,oldLesson=lesson;let pokes=0;
+home=function(){
+ oldHome();const g=total(),r=[[95,'رئیس سمباس'],[70,'فرمانده آزمون'],[45,'خنثی کننده سوال'],[20,'امدادگر جزوه'],[0,'کارآموز بحران']].find(x=>g>=x[0])[1];
+ app.querySelector('.panel').insertAdjacentHTML('afterbegin',`<div class="sir"><button onclick="poke()" aria-label="آژیر">${siren(mood())}</button><div><span class="rank">${r}</span><br><q id="line">من آژیرم. تا درس نخونی ساکت نمیشم.</q></div></div>`);
+ app.querySelector('footer').insertAdjacentHTML('beforebegin',`<h2>برچسب های من</h2><div class="album">${STK.map((s,i)=>own().includes(s[0])?`<div class="stk got" style="background:${s[3]};--r:${[-7,5,-3,8][i%4]}deg">${s[1]}</div>`:`<button class="stk" onclick="this.style.fontFamily='inherit';this.style.fontSize='11px';this.textContent='${s[2]}'" aria-label="برچسب قفل">؟</button>`).join('')}</div>`);
+};
+function poke(){
+ pokes++;plain([700+pokes*40,900]);if(pokes===10)stick('poke');
+ document.getElementById('line').textContent=pokes>9?'باشه باشه، برچسبت رو بگیر و برو درس بخون.':one(['ده دقیقه بخون، دو دقیقه برو سر یخچال.','هرمز تنگه است، چابهار بندر. تموم شد رفت.','اگه شب امتحان شروع کنی، من صبحش جیغ میزنم.','قلقلکم نده، سوال حل کن.','تهدید مسئله است، دفاع راه حل، امنیت نتیجه. حفظ شد؟','اشتباه های خودت بهترین جزوه است.']);
+}
+lesson=function(i){
+ oldLesson(i);const p=S.l[i];
+ app.querySelector('.rows').lastElementChild.insertAdjacentHTML('beforebegin',(i===1?row('map/1','نقشه','جاهای مهم رو پیدا کن',p.map?'انجام شد':'بازی',p.map):'')+row('sprint/'+i,'۶۰ ثانیه','تند و سریع، درست یا غلط',p.sp?'رکورد '+fa(p.sp):'بازی'));
+};
+names.sprint='۶۰ ثانیه';names.map='نقشه';
+
+let timer;
+views.sprint=function(i){
+ clearInterval(timer);
+ app.innerHTML=top_('l/'+i,'۶۰ ثانیه')+`<div class="slide"><div class="big">۶۰ ثانیه</div><h2>هر چی میتونی جواب بده</h2><p>هر درست یک امتیاز، هر غلط دو ثانیه از وقتت کم میکنه. رکوردت: ${fa(S.l[i].sp||0)}</p></div><button class="btn" onclick="run60(${i})">بزن بریم</button>`;
+};
+function run60(i){
+ let t=60,sc=0,pool=[],cur;const m=L[i].match,here='#sprint/'+i;
+ const fill=()=>mix([...L[i].tf.map(x=>[x[0],!!x[1]]),...m.map(x=>[x[0]+': '+x[1],true]),...m.map((x,j)=>[x[0]+': '+m[(j+1+Math.floor(Math.random()*(m.length-1)))%m.length][1],false])]);
+ app.innerHTML=top_('l/'+i,'۶۰ ثانیه')+`<div class="clock"><i style="width:100%"></i></div><div class="score">۰</div><p class="ask" style="min-height:115px"></p><div class="two"><button class="btn green">درست</button><button class="btn">غلط</button></div>`;
+ const bar=app.querySelector('.clock i'),pt=app.querySelector('.score'),ask=app.querySelector('.ask'),bs=app.querySelectorAll('.two button');
+ const next=()=>{if(!pool.length)pool=fill();cur=pool.pop();ask.textContent=cur[0]};
+ const stop=()=>{clearInterval(timer);const p=S.l[i],rec=sc>(p.sp||0);p.sp=Math.max(p.sp||0,sc);save();if(sc>=15)stick('fast');end(rec?'رکورد جدید':'وقت تموم',fa(sc)+' امتیاز گرفتی. رکوردت '+fa(p.sp)+' شد.','l/'+i,'sprint/'+i,'یه بار دیگه')};
+ bs.forEach((b,x)=>b.onclick=()=>{if(t<=0)return;if(cur[1]===(x===0)){sc++;yes();pt.textContent=fa(sc)}else{t-=2;no()}next()});
+ next();clearInterval(timer);
+ timer=setInterval(()=>{if(location.hash!==here||!bar.isConnected)return clearInterval(timer);t--;bar.style.width=Math.max(0,t/60*100)+'%';if(t<=0)stop()},1000);
+}
+
+const SPOT={caucasus:[75,16,'قفقاز'],caspian:[172,42,'دریای خزر'],gulf:[165,318,'خلیج فارس'],hormuz:[268,328,'تنگه هرمز'],oman:[312,380,'دریای عمان'],chabahar:[354,340,'چابهار']};
+const CLUE=[['hormuz','گذرگاهی که خلیج فارس رو به دریای عمان وصل میکنه کجاست؟'],['chabahar','بندر سواحل مکران که راه مستقیم به آب های آزاد داره؟'],['caspian','دریای شمال ایران؟'],['caucasus','کریدور شمال به جنوب، کدوم منطقه شمال غربی رو به آب های آزاد میرسونه؟'],['oman','چابهار کنار کدوم دریاست؟'],['gulf','روسیه تزاری دنبال آب های گرم اینجا و دریای عمان بود.']];
+let mq;
+views.map=function(i){
+ if(i!==1)return lesson(i);mq=mix(CLUE);
+ app.innerHTML=top_('l/1','نقشه')+`<p class="ask" id="clue">${mq[0][1]}</p><svg class="map" viewBox="0 0 460 400"><ellipse cx="172" cy="42" rx="52" ry="54" fill="#8fc3dc"/><path d="M108 240L150 325L225 354L262 342L290 400H460V346L372 338L278 300Z" fill="#8fc3dc"/><path d="M30 29L70 46L100 31L118 57L128 77L160 92L218 90L250 66L286 62L326 77L362 97L352 147L356 209L376 220L358 246L404 304L372 348L286 337L278 308L234 319L190 297L156 264L140 238L110 242L94 220L60 176L48 154L64 128L40 99L24 66Z" fill="#fff" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/><text x="215" y="195" style="font-size:30px">ایران</text><g id="roads"></g>${Object.entries(SPOT).map(([k,s])=>`<g role="button" tabindex="0" aria-label="نقطه روی نقشه" onclick="pin(this,'${k}')" onkeydown="if(event.key==='Enter')pin(this,'${k}')"><circle cx="${s[0]}" cy="${s[1]}" r="13"/></g>`).join('')}</svg><p style="font-size:12px;color:var(--soft)">این نقشه ساده شده و مقیاسش دقیق نیست.</p><div id="act"></div>`;
+};
+function pin(g,k){
+ if(!mq.length||g.classList.contains('hit'))return;
+ if(k!==mq[0][0]){no();g.classList.add('miss');setTimeout(()=>g.classList.remove('miss'),500);return}
+ const s=SPOT[k];g.classList.add('hit');yes();
+ const x=document.createElementNS('http://www.w3.org/2000/svg','text');x.setAttribute('x',s[0]);x.setAttribute('y',s[1]+(s[1]>360?-18:s[1]>335?30:32));x.textContent=s[2];g.append(x);
+ mq.shift();
+ if(mq.length){document.getElementById('clue').textContent=mq[0][1];return}
+ S.l[1].map=1;save();
+ document.getElementById('roads').innerHTML='<path class="road" d="M75 16L150 110L268 328"/><path class="road" style="stroke:#0a7d5c" d="M445 125L230 140L15 130"/>';
+ document.getElementById('clue').textContent='حالا ببین چرا به ایران میگن چهارراه: نارنجی شمال به جنوب، سبز شرق به غرب.';
+ document.getElementById('act').innerHTML='<button class="btn" onclick="go(\'l/1\')">فهمیدم</button>';
+ win();stick('map');
+}
+function face(){buddy.hidden=!location.hash.slice(1);combo=0;buddy.className='';buddy.innerHTML=siren(mood())}
+addEventListener('hashchange',face);
+face();render();
+</script>
